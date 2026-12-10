@@ -4,6 +4,10 @@ Build and revise a one-page A4 product catalog PDF from two product records and 
 
 agent-domain-publishing 0.1.0a4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
+## Existing-tool integration example
+
+[Typst native package and checked catalog PDF integration](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/typst-publishing/) provides runnable source, tested versions and explicit interoperability limits. [Example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/typst-publishing) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
+
 ## Supported inputs
 
 - Version 1 product JSON with SKU-A followed by SKU-B
