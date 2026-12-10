@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "products": [
+    {"sku": "SKU-A", "name": "파란 샘플 컵", "price": "12000", "spec": "250 ml", "description": "매일 쓰기 좋은 가벼운 샘플 컵입니다.", "image": "sku-a.png"},
+    {"sku": "SKU-B", "name": "주황 샘플 병", "price": "18000", "spec": "500 ml", "description": "뚜껑이 있는 주황색 샘플 병입니다.", "image": "sku-b.png"}
+  ]
+}

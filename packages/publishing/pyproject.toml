@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-domain-publishing"
+version = "0.1.0a4"
+description = "Composable local publishing operations for external agents"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["pdfplumber>=0.11.9,<0.12", "Pillow>=11,<14", "pypdf>=6,<7", "pypdfium2>=5.15.2,<6"]
+keywords = ["publishing", "catalog", "typst", "document validation", "agent tools"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+adp-publishing = "agent_domain_publishing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_domain_publishing = ["capability.json", "resources/*", "resources/assets/*.png"]

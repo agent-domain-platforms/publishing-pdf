@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "approved_assets": {
+    "SKU-A": {
+      "sku-a.png": "5a33b145e3dc65eae9cd7276c31a78f639d9ea45f0099369d569772607b39000",
+      "sku-a-alt.png": "3b6c510bc992d67d4d3836aed33888f2fbac55908fcc35c67a3aaed071806745"
+    },
+    "SKU-B": {
+      "sku-b.png": "2a7e11511e4ada6b30fc1f21a80b1d640e4dc7c40eda9fa2e8d412f6db11d22a"
+    }
+  },
+  "assets": {
+    "sku-a-alt.png": {
+      "mode": "RGB",
+      "size": [
+        700,
+        300
+      ],
+      "rgb_sha256": "a877774cf6487a538f6075278ea896664387c5d3c4155b6052c9415b8995cb0a",
+      "sha256": "3b6c510bc992d67d4d3836aed33888f2fbac55908fcc35c67a3aaed071806745"
+    },
+    "sku-a.png": {
+      "mode": "RGB",
+      "size": [
+        700,
+        300
+      ],
+      "rgb_sha256": "233457b2b0a7b33b78f88cf9331776a0b988877c81e0cc309faa7e61da50f9e8",
+      "sha256": "5a33b145e3dc65eae9cd7276c31a78f639d9ea45f0099369d569772607b39000"
+    },
+    "sku-b.png": {
+      "mode": "RGB",
+      "size": [
+        700,
+        300
+      ],
+      "rgb_sha256": "2492004a3e3c0496af057870d59a7bf4884cad9713dd88296d85e0a3a91709e4",
+      "sha256": "2a7e11511e4ada6b30fc1f21a80b1d640e4dc7c40eda9fa2e8d412f6db11d22a"
+    }
+  }
+}

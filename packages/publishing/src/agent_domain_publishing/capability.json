@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0a4",
+  "distribution": "agent-domain-publishing",
+  "cli": "adp-publishing",
+  "release_status": "alpha",
+  "intent": ["edit selected catalog fields", "swap two card slots independently of source data", "validate exact candidates", "commit and recover local publication revisions", "export checked PDFs"],
+  "profiles": [{
+    "id": "fixed-card-a4@2",
+    "document": "A4, a left card-A and right card-B; source records remain ordered SKU-A and SKU-B",
+    "slot_assignments": {
+      "default": {"card-A": "SKU-A", "card-B": "SKU-B"},
+      "rule": "Map each fixed slot and each SKU exactly once; coordinates remain fixed.",
+      "compatibility": "Existing @1 records have the original default placement. New placements are stored on @2."
+    },
+    "mutable_fields": ["name", "price", "spec", "description", "image"],
+    "input": ["document JSON v1", "registered RGB PNG 700x300"],
+    "output": ["versioned JSON receipts", "one-page PDF"],
+    "checks": ["required values", "price format", "asset approval and hash", "text measurement", "all four PDF glyph boundaries in the assigned slot", "PDF image placement and source pixels"],
+    "validation_policy": "fixed-card-ink@1",
+    "preservation": "Field patches leave placement unchanged. Slot swaps leave all product fields and SKU asset approvals unchanged. Both cards intentionally move after a swap."
+  }],
+  "preconditions": ["local writable workspace", "Python 3.11+", "Typst CLI 0.15.1", "pinned Noto Sans KR font"],
+  "request_forms": {
+    "file": "--request FILE",
+    "stdin": "--request -",
+    "inspect_without_request": "Read the current head.",
+    "inspect_reference_fields": ["candidate_id", "revision_id"],
+    "edit_base_reference_fields": ["base_candidate_id", "base_revision_id"],
+    "reference_rule": "Choose at most one inspect reference and exactly one edit base reference.",
+    "next_edit_reference": {
+      "shape": {"kind": "revision or candidate", "id": "stable revision or candidate ID", "request_field": "key to use in the next patch or swap-slots request"},
+      "lineage_note": "A committed revision may also contain the candidate_id it came from. Use reference or head_revision_id when editing the committed revision."
+    }
+  },
+  "input_contracts": {
+    "custom_init": {
+      "required": ["operation_id", "data", "assets", "approved_assets"],
+      "data": {
+        "schema_version": 1,
+        "product_sku_order": ["SKU-A", "SKU-B"],
+        "required_product_fields": {
+          "sku": "stable SKU string",
+          "name": "nonempty string",
+          "price": "ASCII digit string",
+          "spec": "nonempty string",
+          "description": "nonempty string",
+          "image": "approved asset ID"
+        }
+      },
+      "assets": {
+        "type": "object keyed by lowercase PNG basename",
+        "required_value_fields": {"base64": "base64-encoded PNG bytes", "sha256": "lowercase SHA-256 of the PNG bytes"},
+        "count": {"min": 2, "max": 16},
+        "png": {"mode": "RGB", "width_px": 700, "height_px": 300, "max_bytes": 8388608}
+      },
+      "approved_assets": {
+        "required_skus": ["SKU-A", "SKU-B"],
+        "value_forms": ["array of registered asset IDs", "object mapping registered asset IDs to their SHA-256"],
+        "rule": "Each initial product image must be in that SKU's approval list."
+      }
+    }
+  },
+  "unsupported": ["automatic table reflow", "folio", "arbitrary Typst source", "PDF reverse editing", "INDD or IDML exchange", "PDF/X", "print certification"],
+  "interfaces": {"implemented": ["CLI JSON"], "planned": ["SDK", "MCP"]},
+  "commands": {
+    "capabilities": {"effect": "none", "output": "this contract"},
+    "init": {"inputs": ["operation_id", "example or data/assets/approved_assets"], "outputs": ["revision_id", "artifact_id", "reference"], "effect": "initialize one workspace"},
+    "inspect": {"inputs": ["optional candidate_id or revision_id"], "outputs": ["profile", "active_profile", "document or candidate", "head_revision_id", "reference", "slot_assignments", "approved_assets"], "effect": "none"},
+    "patch": {"inputs": ["operation_id", "base_revision_id or base_candidate_id", "changes"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments"], "effect": "store immutable candidate; retain assignment"},
+    "swap-slots": {"inputs": ["operation_id", "base_revision_id or base_candidate_id", "slot_ids"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments", "required_action"], "effect": "exchange card-A and card-B in a new candidate; never publish; validate the new candidate"},
+    "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "validation_policy", "candidate_sha256", "slot_assignments", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate and placement under the current policy"},
+    "commit": {"inputs": ["operation_id", "candidate_id", "validation_id"], "outputs": ["revision_id", "revision", "artifact_id", "reference"], "effect": "atomically advance head and store receipt"},
+    "export": {"inputs": ["operation_id", "revision_id"], "outputs": ["artifact_id", "sha256", "path"], "effect": "write committed PDF under workspace exports"},
+    "status": {"inputs": ["operation_id"], "outputs": ["receipt"], "effect": "none"}
+  },
+  "retry": {
+    "same_id_same_request": "returns the stored response",
+    "same_id_different_request": "OPERATION_ID_CONFLICT",
+    "different_candidate_old_validation": "VALIDATION_STALE",
+    "old_policy_new_commit": "VALIDATION_STALE. Use a new operation ID to validate the same candidate under the current policy, then commit with the fresh validation ID and a new operation ID.",
+    "candidate_base_no_longer_head": "STALE_REVISION",
+    "recorded_error_or_failed_validation": "Inspect the receipt and use a new operation ID for a corrected request.",
+    "missing_receipt_or_lost_response": "If the original request is known, retry its exact command, operation ID, and payload.",
+    "status_after_lost_init_response": {
+      "NOT_INITIALIZED": "No database exists at the supplied workspace path. Check the path and repeat the exact original init and operation ID.",
+      "OPERATION_UNKNOWN": "The database has no completed receipt for that ID. Repeat the exact original command, payload, and ID if known."
+    }
+  },
+  "diagnostics": {
+    "INVALID_SLOT_PAIR": "Use each of card-A and card-B exactly once.",
+    "TEXT_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
+    "DESCRIPTION_OVERFLOW": "Read sku, slot_id and field; submit an authorized corrected value to a new candidate.",
+    "VALIDATION_FAILED": "The candidate is still uncommitted. Review reported diagnostics.",
+    "VALIDATION_STALE": "Review the candidate references or expected_validation_policy when supplied, then use a new operation ID to validate the exact candidate and placement.",
+    "UNSUPPORTED_DOCUMENT": "Use the diagnostic path into init data and any missing or unknown field lists.",
+    "UNSUPPORTED_PATCH": "Use allowed_skus and allowed_fields to find a supported target. Corrected payloads require a new operation ID.",
+    "OPERATION_UNKNOWN": "No completed receipt was found."
+  },
+  "resources": {"model_key": false, "network_at_runtime": false, "install_bytes": null, "typical_runtime_ms": null},
+  "evidence": {
+    "repository_tests": "tests/",
+    "public_agent_task": "examples/slot-swap-task.json",
+    "bounded_agent_discovery_trial": {
+      "date_kst": "2026-12-10",
+      "repository_path": "docs/agent-discovery-2026-12-10.json",
+      "condition": "Fresh public web searches with no project name or URL supplied, one per domain.",
+      "cross_domain": {"trials": 5, "target_reported_exposures": 0, "target_selections": 0},
+      "publishing": {"trials": 1, "target_reported_exposures": 0, "target_selections": 0},
+      "installation_or_execution_in_trial": false,
+      "interpretation": "Bounded reported exposure only. No rejection after comparison was observed."
+    },
+    "general_agent_selection_rate_measured": false,
+    "actual_agent_adoption_verified": false
+  },
+  "discovery_evidence": {
+    "date_kst": "2026-12-10",
+    "release_at_trial": "v0.1.0-alpha.2",
+    "report_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json",
+    "condition": "One fresh public web search trial per domain, with no target name or URL; no installation or execution.",
+    "domain": "publishing",
+    "domain_trials": 1,
+    "target_reported_exposures": 0,
+    "target_selections": 0,
+    "cross_domain_trials": 5,
+    "interpretation": "One bounded historical observation, not an alpha3 result, general rate, rejection after comparison or evidence of adoption."
+  }
+}

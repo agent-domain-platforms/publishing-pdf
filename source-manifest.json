@@ -1,0 +1,186 @@
+{
+  "schema_version": "1",
+  "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "package": {
+    "tag": "v0.1.0-alpha.4",
+    "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "path": "packages/publishing"
+  },
+  "skill": {
+    "tag": "skills-v0.1.0",
+    "commit": "026b0847252082622b36f1b39b4092cc54f06636",
+    "path": "skills/pdf-product-cards"
+  },
+  "catalog": {
+    "tag": "v0.1.0-alpha.4",
+    "commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "path": "capabilities.json"
+  },
+  "generator": {
+    "path": "tools/build_domain_distributions.py",
+    "sha256": "03b014d4cb97ee124e90aca6e96d46d86cb53491260ff1636d6c6ddace73335f"
+  },
+  "files": {
+    ".gitattributes": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": ".gitattributes",
+      "sha256": "95d64002ebee1127333eaa4b682c49cb64aad1ede793faf25476fc4ec683a515"
+    },
+    ".gitignore": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": ".gitignore",
+      "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
+    },
+    "LICENSE": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "README.md": {
+      "sha256": "89b4152fd2eef3ed198f31ab225c345203d856d4c58520f0a383fbe40276c116"
+    },
+    "capabilities.json": {
+      "sha256": "ea6cfcb258d852258ec3bdcdcefbad643e2e8907ea949c9e22530bb5541ba0ea"
+    },
+    "packages/publishing/.gitignore": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/.gitignore",
+      "sha256": "7ac69d351653ece9312ada506feb4125f733e3a59df4f70338fa3fe685ee27cd"
+    },
+    "packages/publishing/LICENSE": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/LICENSE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "packages/publishing/MANIFEST.in": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/MANIFEST.in",
+      "sha256": "d2844d0923df899c1e8b558da5938e92b273438a395d570ec336b78fad234893"
+    },
+    "packages/publishing/README.md": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/README.md",
+      "sha256": "b3eaa0a987f553136a36d23166377c48383e0ba2df394c638209be8d5d4a7102"
+    },
+    "packages/publishing/THIRD_PARTY_NOTICES.md": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/THIRD_PARTY_NOTICES.md",
+      "sha256": "f2d58bbd00799178955439863108d8e1da0e2efc3056b5b2e13dee532af3f4c1"
+    },
+    "packages/publishing/examples/slot-swap-task.json": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/examples/slot-swap-task.json",
+      "sha256": "bbdaac81bf04e8db56be3ba1710267d7908f10f32d0604d7fbe869c0d97c44f1"
+    },
+    "packages/publishing/pyproject.toml": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/pyproject.toml",
+      "sha256": "afcd9c869ca25333ec507ad67a1b698e1de45250817d3eb879afd87084f7e16b"
+    },
+    "packages/publishing/release-notes.md": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/release-notes.md",
+      "sha256": "4fcdc75bff31ff32bdfad2c7bdf3c17f45b083a7ddaced15290571bee4fe6625"
+    },
+    "packages/publishing/src/agent_domain_publishing/__init__.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/__init__.py",
+      "sha256": "1d2fc0f385c8285554e20450e16549bfdec689f7d523f86f5d3b74ec5596a401"
+    },
+    "packages/publishing/src/agent_domain_publishing/__main__.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    "packages/publishing/src/agent_domain_publishing/capability.json": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/capability.json",
+      "sha256": "d0104aa4c1ed12a191e29c0d2ad9747ed8291b2546f76bb69ea9c2157531c928"
+    },
+    "packages/publishing/src/agent_domain_publishing/cli.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/cli.py",
+      "sha256": "6c5147447e8b7d75d4f6982f322dd6cc9f880c95adb9733a757673ab0f44bd31"
+    },
+    "packages/publishing/src/agent_domain_publishing/engine.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/engine.py",
+      "sha256": "98e66d5b81348eb4ea30b437657f4034b12efac46773224c1d9617684bb5ef21"
+    },
+    "packages/publishing/src/agent_domain_publishing/render.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/render.py",
+      "sha256": "bb5dc69a4b7b0d096f9acfa3387f3e32cfcbd2c9a1ff90895bbd5780d1f5149b"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/README.md": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/README.md",
+      "sha256": "1d3419636597397bda4865e3e1e08d91036a0aaf27b55044bb108fc12dda6ee7"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/asset_contract.json": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/asset_contract.json",
+      "sha256": "27b1c19d575dd88ee7b410396355be64ee56a66100d10d7a894820ebc1544d8a"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a-alt.png": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a-alt.png",
+      "sha256": "3b6c510bc992d67d4d3836aed33888f2fbac55908fcc35c67a3aaed071806745"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a.png": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a.png",
+      "sha256": "5a33b145e3dc65eae9cd7276c31a78f639d9ea45f0099369d569772607b39000"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/assets/sku-b.png": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/assets/sku-b.png",
+      "sha256": "2a7e11511e4ada6b30fc1f21a80b1d640e4dc7c40eda9fa2e8d412f6db11d22a"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/card.typ": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/card.typ",
+      "sha256": "2b2a877d5f085d5c0344d3dd0ab30eb715ccdaa5ea01198bb0dcecfe7f8f6f22"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/example.json": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/example.json",
+      "sha256": "271c04d449912d9b656ed04df89baf7464bb8e582afd6461be328aae09a00864"
+    },
+    "packages/publishing/src/agent_domain_publishing/resources/layout_contract.json": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/resources/layout_contract.json",
+      "sha256": "eb14b492ba8b0760f865a393e842c765cdf6c8c60e26994fda3642fd088cb4d6"
+    },
+    "packages/publishing/src/agent_domain_publishing/store.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/src/agent_domain_publishing/store.py",
+      "sha256": "a45c622008d19ec5c8d86d9c083d61fd3ba23bc80dd7fcf00483576ab5fc860f"
+    },
+    "packages/publishing/tests/__init__.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/tests/__init__.py",
+      "sha256": "9dd704f08e2dd2694d17d24d8e0c69062eb30ccc8a171619deede90756a46e4a"
+    },
+    "packages/publishing/tests/pdf_oracle.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/tests/pdf_oracle.py",
+      "sha256": "b48d51f90c5ba31cc5734309d93c8aec47edd870eefa40464437dddd9bab675f"
+    },
+    "packages/publishing/tests/test_public_workflows.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/tests/test_public_workflows.py",
+      "sha256": "13fd5103a5a8ef4162f67a82e95eed4246293cc30a969accf4c7d07085fb3327"
+    },
+    "packages/publishing/tests/test_validation_policy.py": {
+      "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+      "source_path": "packages/publishing/tests/test_validation_policy.py",
+      "sha256": "8d4a7451dddf6049052ed8ee29692dd6a56452bd4ebeeb2317eb30c1f73c521c"
+    },
+    "skills/pdf-product-cards/SKILL.md": {
+      "source_commit": "026b0847252082622b36f1b39b4092cc54f06636",
+      "source_path": "skills/pdf-product-cards/SKILL.md",
+      "sha256": "2f4c3a39853cab58ed22a4c7ebccc83c32bfe099ee64236de75740acbbe1008c"
+    }
+  }
+}

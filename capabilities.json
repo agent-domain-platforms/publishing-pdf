@@ -1,0 +1,99 @@
+{
+  "schema_version": "1",
+  "name": "publishing-pdf",
+  "status": "experimental-alpha",
+  "description": "Build and revise a one-page A4 product catalog PDF from two product records and their approved PNG images. Compose copy edits, image changes and whole-card swaps through a local JSON CLI and workspace.",
+  "relative_paths_base": "repository-root",
+  "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "distribution": {
+    "tag": "v0.1.0-alpha.4",
+    "source_commit": "eee8986010183f4d560b5c9d9a46ac2b2a05fad7",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/SHA256SUMS"
+  },
+  "platforms": [
+    {
+      "domain": "publishing",
+      "name": "agent-domain-publishing",
+      "version": "0.1.0a4",
+      "runtime": "python>=3.11",
+      "cli": "adp-publishing",
+      "capability": "packages/publishing/src/agent_domain_publishing/capability.json",
+      "intent": "Compose record, asset and complete-card placement edits, render fixed cards, diagnose overflow, validate, commit and export PDF.",
+      "readme": "packages/publishing/README.md",
+      "source": "packages/publishing",
+      "license": "Apache-2.0",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/eee8986010183f4d560b5c9d9a46ac2b2a05fad7/docs/platforms/publishing.md",
+      "release_assets": [
+        {
+          "filename": "agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl",
+          "sha256": "d7c2acc04df9cc1d4d6507adbdfc15a69837a2bfc221efa2f51d9a74b23cb517",
+          "size_bytes": 44951
+        },
+        {
+          "filename": "agent_domain_publishing-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4.tar.gz",
+          "sha256": "5e454355bc208ea53f10e1f1a4dbc688dc2bee569ad3eda8b5449e5d4572f5cd",
+          "size_bytes": 62475
+        }
+      ],
+      "install_argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.4/agent_domain_publishing-0.1.0a4-py3-none-any.whl"
+      ],
+      "capability_argv": [
+        "adp-publishing",
+        "capabilities"
+      ],
+      "capability_response_pointer": "",
+      "prerequisites": [
+        {
+          "kind": "language-runtime",
+          "requirement": "python>=3.11"
+        },
+        {
+          "kind": "external-executable",
+          "name": "typst",
+          "version": "0.15.1"
+        },
+        {
+          "kind": "font-directory",
+          "environment_variable": "ADP_FONT_DIR",
+          "font": "Noto Sans KR",
+          "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+          "instructions": "packages/publishing/README.md#install-locally"
+        }
+      ],
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.4/packages/publishing/src/agent_domain_publishing/capability.json",
+      "selection_hints": {
+        "task_phrases": [
+          "Update approved copy and an image, then export a two-card catalog PDF",
+          "Swap two product cards while preserving SKU data and images",
+          "Check catalog text fit and apply approved fallback copy",
+          "Recover a lost catalog commit receipt without another revision"
+        ],
+        "accepted_inputs": [
+          "Version 1 product JSON with SKU-A followed by SKU-B",
+          "Registered single-frame 700 × 300 RGB PNGs, up to 8 MiB per file, with safe lowercase filenames and approval for their respective SKUs"
+        ],
+        "outputs": [
+          "Single-page A4 PDF with two fixed card regions",
+          "JSON diagnostics, revision and artifact references, and operation receipts"
+        ],
+        "choose_other_route_when": [
+          "An existing PDF, InDesign file, or arbitrary layout is the editable source",
+          "The task needs additional cards, flowing tables, page reflow, or template edits",
+          "A replacement image has the wrong format or lacks approval for its SKU",
+          "The deliverable requires print certification"
+        ],
+        "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      }
+    }
+  ],
+  "optional_skill": "skills/pdf-product-cards/SKILL.md"
+}
