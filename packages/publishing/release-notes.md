@@ -1,4 +1,10 @@
-# Publishing 0.1.0a4
+# Publishing 0.1.0a5
+
+- Added `catalog-table-a4@1`, a fixed four-column A4 table with repeated headers. Insert or edit rows and learn which existing row IDs moved to another page. Passing validation records a page map read from the PDF.
+- Added experimental `compare-layouts` and `select-layout` for a caller-approved set of card descriptions and placements. Comparison records passed, rejected and unexecuted trials. Only a selected trial is staged for an explicit candidate validation and commit.
+- Fixed-card workspaces, their validation policy, historical PDFs and receipts remain compatible. Both profiles use the existing pinned Typst/font and PDF inspection stack. [Install and run the examples](README.md)
+
+## Alpha 4 history
 
 ## PDF text bounds correction
 

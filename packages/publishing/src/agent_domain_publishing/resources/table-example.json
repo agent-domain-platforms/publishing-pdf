@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {"id": "SKU-001", "name": "Sample Cup", "price": "001200", "spec": "250 ml"},
+    {"id": "SKU-002", "name": "Sample Bottle", "price": "1800", "spec": "500 ml"},
+    {"id": "SKU-003", "name": "Sample Bowl", "price": "1650", "spec": "300 ml"},
+    {"id": "SKU-004", "name": "샘플 머그", "price": "2300", "spec": "330 ml"},
+    {"id": "SKU-005", "name": "Sample Plate", "price": "2680", "spec": "220 mm"},
+    {"id": "SKU-006", "name": "Sample Jar", "price": "3060", "spec": "1 L"},
+    {"id": "SKU-007", "name": "Sample Tray", "price": "4100", "spec": "280 mm"},
+    {"id": "SKU-008", "name": "Sample Spoon", "price": "910", "spec": "140 mm"},
+    {"id": "SKU-009", "name": "Sample Fork", "price": "930", "spec": "160 mm"},
+    {"id": "SKU-010", "name": "Sample Jug", "price": "3250", "spec": "780 ml"},
+    {"id": "SKU-011", "name": "Sample Lid", "price": "750", "spec": "63 mm"}
+  ]
+}

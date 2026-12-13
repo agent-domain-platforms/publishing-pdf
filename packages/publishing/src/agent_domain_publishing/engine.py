@@ -1,4 +1,4 @@
-"""State and operation contracts for the two-card publishing profile."""
+"""State and operation contracts for card and catalog-table workspaces."""
 
 from __future__ import annotations
 
@@ -11,12 +11,18 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import unicodedata
 
+from .alternatives import compare_layouts, select_layout
 from .render import VALIDATION_POLICY, load_example, render
 from .store import request_hash, sha256
+from .table_render import PROFILE as TABLE_PROFILE, VALIDATION_POLICY as TABLE_POLICY, render_table
 
 PROFILE = "fixed-card-a4@2"
 LEGACY_PROFILE = "fixed-card-a4@1"
+MAX_TABLE_ROWS = 100
+ROW_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,15}")
+ROW_FIELDS = {"name", "price", "spec"}
 DEFAULT_SLOTS = {"card-A": "SKU-A", "card-B": "SKU-B"}
 SKU_ORDER = ("SKU-A", "SKU-B")
 SKUS = set(SKU_ORDER)
@@ -105,6 +111,46 @@ def document_problem(data):
     return None
 
 
+def checked_row_id(value, path):
+    if not isinstance(value, str) or not ROW_ID.fullmatch(value):
+        raise DomainError("INVALID_ROW_ID", "Use 1–16 ASCII letters, digits, hyphens or underscores; start with a letter or digit.",
+                          path=path)
+    return value
+
+
+def check_row_fields(values, path):
+    for field, value in values.items():
+        if (not isinstance(value, str) or not value.strip() or len(value) > 256
+                or any(ch != "\n" and unicodedata.category(ch) in {"Cc", "Cf", "Cs", "Zl", "Zp"} for ch in value)):
+            raise DomainError("INVALID_ROW_VALUE", "Use literal, nonempty text up to 256 characters. LF is the only supported control.",
+                              path=f"{path}/{field}")
+        if field == "price" and not re.fullmatch(r"[0-9]{1,12}", value):
+            raise DomainError("INVALID_ROW_VALUE", "Price must be a string of 1–12 ASCII digits.",
+                              path=f"{path}/price")
+
+
+def check_row(row, path):
+    shape(row, {"id"} | ROW_FIELDS)
+    checked_row_id(row["id"], f"{path}/id")
+    check_row_fields({field: row[field] for field in sorted(ROW_FIELDS)}, path)
+
+
+def check_table(data):
+    shape(data, ("schema_version", "rows"))
+    if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+        raise DomainError("UNSUPPORTED_DOCUMENT", "Use catalog table schema version 1.", path="/data/schema_version")
+    rows = data["rows"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_TABLE_ROWS:
+        raise DomainError("TABLE_ROW_LIMIT", f"Supply 1–{MAX_TABLE_ROWS} ordered rows.", path="/data/rows")
+    seen = set()
+    for index, row in enumerate(rows):
+        path = f"/data/rows/{index}"
+        check_row(row, path)
+        if row["id"] in seen:
+            raise DomainError("DUPLICATE_ROW_ID", "Row IDs must be unique.", path=f"{path}/id", row_id=row["id"])
+        seen.add(row["id"])
+
+
 class Engine:
     def __init__(self, store, workspace):
         self.store = store
@@ -128,6 +174,10 @@ class Engine:
             "init": self.initialize,
             "patch": self.patch,
             "swap-slots": self.swap_slots,
+            "insert-row": self.insert_row,
+            "edit-row": self.edit_row,
+            "compare-layouts": lambda request: compare_layouts(self, request),
+            "select-layout": lambda request: select_layout(self, request),
             "validate": self.validate,
             "commit": self.commit,
             "export": self.export,
@@ -173,15 +223,22 @@ class Engine:
         else:
             kind = "revision"
             current = head
-        return {"ok": True, "active_profile": PROFILE, "head_revision_id": head["revision_id"],
+        table = current["profile"] == TABLE_PROFILE
+        return {"ok": True, "active_profile": TABLE_PROFILE if table else PROFILE, "head_revision_id": head["revision_id"],
                 "approved_assets": registry["approved"], **current,
                 "reference": edit_reference(kind, current[f"{kind}_id"]),
-                "slot_assignments": effective_slots(current)}
+                **({} if table else {"slot_assignments": effective_slots(current)})}
 
     def initialize(self, request):
-        shape(request, ("operation_id",), ("example", "data", "assets", "approved_assets"))
+        shape(request, ("operation_id",), ("example", "data", "assets", "approved_assets", "profile"))
         if self.store.get("meta", "head") is not None:
             raise DomainError("ALREADY_INITIALIZED", "This workspace already has a revision.")
+        profile = request.get("profile", PROFILE)
+        if profile == TABLE_PROFILE:
+            return self.initialize_table(request)
+        if profile != PROFILE:
+            raise DomainError("UNSUPPORTED_PROFILE", "Choose a supported profile.", profiles=[PROFILE, TABLE_PROFILE])
+        request = {key: value for key, value in request.items() if key != "profile"}
         if request.get("example") is True:
             shape(request, ("operation_id", "example"))
             data, asset_bytes, approved = load_example()
@@ -200,6 +257,24 @@ class Engine:
                               diagnostics=diagnostics)
         self.store.put("meta", "assets", registry)
         revision = self.save_revision(data, registry, self.save_artifact(pdf), 0, DEFAULT_SLOTS)
+        return {**revision, "reference": edit_reference("revision", revision["revision_id"])}
+
+    def initialize_table(self, request):
+        if request.get("example") is True:
+            shape(request, ("operation_id", "profile", "example"))
+            data = json.loads(files(__package__).joinpath("resources", "table-example.json").read_text(encoding="utf-8"))
+        else:
+            shape(request, ("operation_id", "profile", "data"))
+            data = request["data"]
+        check_table(data)
+        pdf, diagnostics, metrics = self.check_table_layout(data)
+        if diagnostics or pdf is None:
+            raise DomainError("INITIAL_VALIDATION_FAILED", "Initial table did not validate.", diagnostics=diagnostics)
+        registry = {"hashes": {}, "approved": {}}
+        self.store.put("meta", "assets", registry)
+        pagination = {**metrics["pagination"], "moved_rows": []}
+        revision = self.save_revision(data, registry, self.save_artifact(pdf), 0, None,
+                                      profile=TABLE_PROFILE, pagination=pagination)
         return {**revision, "reference": edit_reference("revision", revision["revision_id"])}
 
     @staticmethod
@@ -257,6 +332,7 @@ class Engine:
     def patch(self, request):
         shape(request, ("operation_id", "changes"), ("base_revision_id", "base_candidate_id"))
         parent, parent_id, base = self.edit_base(request)
+        mapping = effective_slots(parent)
         data = copy.deepcopy(parent["data"])
         products = {item["sku"]: item for item in data["products"]}
         changes = request["changes"]
@@ -278,7 +354,7 @@ class Engine:
                                   sku=sku, field=field)
             seen.add((sku, field))
             products[sku][field] = value
-        candidate = self.save_candidate(data, effective_slots(parent), parent_id, base)
+        candidate = self.save_candidate(data, mapping, parent_id, base)
         return {**candidate, "changed": [{"sku": sku, "field": field} for sku, field in sorted(seen)]}
 
     def swap_slots(self, request):
@@ -295,10 +371,53 @@ class Engine:
         mapping[first], mapping[second] = mapping[second], mapping[first]
         return self.save_candidate(parent["data"], mapping, parent_id, base)
 
-    def save_candidate(self, data, mapping, parent_id, base):
+    def table_edit_base(self, request):
+        parent, parent_id, base = self.edit_base(request)
+        if parent["profile"] != TABLE_PROFILE:
+            raise DomainError("UNSUPPORTED_PROFILE", "This command requires a catalog-table workspace.",
+                              profile=parent["profile"], expected_profile=TABLE_PROFILE)
+        return copy.deepcopy(parent["data"]), parent_id, base
+
+    def insert_row(self, request):
+        shape(request, ("operation_id", "row"), ("base_revision_id", "base_candidate_id", "before_id"))
+        data, parent, base = self.table_edit_base(request)
+        row = request["row"]
+        check_row(row, "/row")
+        rows = data["rows"]
+        ids = [item["id"] for item in rows]
+        if row["id"] in ids:
+            raise DomainError("DUPLICATE_ROW_ID", "The row ID already exists.", row_id=row["id"])
+        if len(rows) == MAX_TABLE_ROWS:
+            raise DomainError("TABLE_ROW_LIMIT", f"A table can contain up to {MAX_TABLE_ROWS} rows.")
+        index = len(rows)
+        if "before_id" in request:
+            before = checked_row_id(request["before_id"], "/before_id")
+            if before not in ids:
+                raise DomainError("ROW_UNKNOWN", "The before_id row does not exist.", row_id=before)
+            index = ids.index(before)
+        rows.insert(index, row)
+        return self.save_candidate(data, None, parent, base, profile=TABLE_PROFILE)
+
+    def edit_row(self, request):
+        shape(request, ("operation_id", "row_id", "changes"), ("base_revision_id", "base_candidate_id"))
+        data, parent, base = self.table_edit_base(request)
+        row_id = checked_row_id(request["row_id"], "/row_id")
+        changes = request["changes"]
+        shape(changes, optional=ROW_FIELDS)
+        if not changes:
+            raise DomainError("INVALID_REQUEST", "Supply at least one changed field.")
+        check_row_fields(changes, "/changes")
+        row = next((item for item in data["rows"] if item["id"] == row_id), None)
+        if row is None:
+            raise DomainError("ROW_UNKNOWN", "The row does not exist.", row_id=row_id)
+        row.update(changes)
+        return self.save_candidate(data, None, parent, base, profile=TABLE_PROFILE)
+
+    def save_candidate(self, data, mapping, parent_id, base, *, profile=PROFILE):
         registry = self.store.get("meta", "assets")
-        payload = {"profile": PROFILE, "base_revision_id": base, "parent_id": parent_id, "data": data,
-                   "slot_assignments": mapping,
+        placement = {} if profile == TABLE_PROFILE else {"slot_assignments": mapping}
+        payload = {"profile": profile, "base_revision_id": base, "parent_id": parent_id, "data": data,
+                   **placement,
                    "data_sha256": request_hash(data), "asset_registry_sha256": request_hash(registry)}
         checksum = request_hash(payload)
         candidate_id = f"cand-{checksum}"
@@ -307,7 +426,7 @@ class Engine:
         return {"candidate_id": candidate_id, "candidate_sha256": checksum, "base_revision_id": base,
                 "parent_id": parent_id, "data_sha256": payload["data_sha256"],
                 "reference": edit_reference("candidate", candidate_id),
-                "slot_assignments": mapping,
+                **placement,
                 "required_action": "validate"}
 
     def check(self, data, registry, mapping):
@@ -338,22 +457,40 @@ class Engine:
         with tempfile.TemporaryDirectory(prefix="render-", dir=self.workspace) as directory:
             return render(data, available, Path(directory) / "job", slot_assignments=mapping)
 
+    def check_table_layout(self, data):
+        with tempfile.TemporaryDirectory(prefix="render-", dir=self.workspace) as directory:
+            return render_table(data, Path(directory) / "job")
+
     def validate(self, request):
         shape(request, ("operation_id", "candidate_id"))
         candidate = self.fetch("candidate", request["candidate_id"])
         registry = self.store.get("meta", "assets")
         if request_hash(registry) != candidate["asset_registry_sha256"]:
             raise DomainError("VALIDATION_STALE", "The candidate asset registry does not match.")
-        mapping = effective_slots(candidate)
-        pdf, diagnostics, metrics = self.check(candidate["data"], registry, mapping)
+        if candidate["profile"] == TABLE_PROFILE:
+            pdf, diagnostics, metrics = self.check_table_layout(candidate["data"])
+            policy, profile = TABLE_POLICY, TABLE_PROFILE
+            details = {}
+            if not diagnostics and pdf is not None:
+                previous = self.fetch("revision", candidate["base_revision_id"])["pagination"]["row_pages"]
+                current = metrics["pagination"]["row_pages"]
+                moved = [{"row_id": row["id"], "from_page": previous[row["id"]], "to_page": current[row["id"]]}
+                         for row in candidate["data"]["rows"]
+                         if row["id"] in previous and previous[row["id"]] != current[row["id"]]]
+                details["pagination"] = {**metrics["pagination"], "moved_rows": moved}
+        else:
+            mapping = effective_slots(candidate)
+            pdf, diagnostics, metrics = self.check(candidate["data"], registry, mapping)
+            policy, profile = VALIDATION_POLICY, PROFILE
+            details = {"slot_assignments": mapping}
         for diagnostic in diagnostics:
             if diagnostic["code"] in {"TEXT_OVERFLOW", "DESCRIPTION_OVERFLOW"}:
                 diagnostic.setdefault("next_action", "use_an_approved_value_and_validate_new_candidate")
         passed = not diagnostics and pdf is not None
         artifact = self.save_artifact(pdf) if passed else None
         validation = {"candidate_id": candidate["candidate_id"], "candidate_sha256": candidate["candidate_sha256"],
-                      "validation_policy": VALIDATION_POLICY,
-                      "profile": PROFILE, "slot_assignments": mapping, "passed": passed, "artifact_id": artifact,
+                      "validation_policy": policy,
+                      "profile": profile, **details, "passed": passed, "artifact_id": artifact,
                       "diagnostics": diagnostics, "metrics": metrics}
         validation_id = f"val-{request_hash(validation)}"
         validation["validation_id"] = validation_id
@@ -370,19 +507,22 @@ class Engine:
                               candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
                               validated_candidate_id=evidence["candidate_id"],
                               next_action="validate_current_candidate")
-        if evidence.get("validation_policy") != VALIDATION_POLICY:
+        is_table = candidate["profile"] == TABLE_PROFILE
+        policy = TABLE_POLICY if is_table else VALIDATION_POLICY
+        if evidence.get("validation_policy") != policy:
             raise DomainError("VALIDATION_STALE", "Validate this candidate under the current PDF text bounds policy.",
                               candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
                               observed_validation_policy=evidence.get("validation_policy"),
-                              expected_validation_policy=VALIDATION_POLICY,
+                              expected_validation_policy=policy,
                               next_action="validate_current_candidate")
-        mapping = effective_slots(candidate)
-        lacks_current_placement = "slot_assignments" not in evidence and candidate["profile"] != LEGACY_PROFILE
-        if (lacks_current_placement
-                or effective_slots(evidence) != mapping):
-            raise DomainError("VALIDATION_STALE", "Validation does not cover the candidate placement.",
-                              candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
-                              next_action="validate_current_candidate")
+        mapping = None
+        if not is_table:
+            mapping = effective_slots(candidate)
+            lacks_current_placement = "slot_assignments" not in evidence and candidate["profile"] != LEGACY_PROFILE
+            if lacks_current_placement or effective_slots(evidence) != mapping:
+                raise DomainError("VALIDATION_STALE", "Validation does not cover the candidate placement.",
+                                  candidate_id=candidate["candidate_id"], validation_id=evidence["validation_id"],
+                                  next_action="validate_current_candidate")
         if not evidence["passed"]:
             raise DomainError("VALIDATION_FAILED", "This candidate has blocking diagnostics.",
                               diagnostics=evidence["diagnostics"])
@@ -396,15 +536,18 @@ class Engine:
         if request_hash(registry) != candidate["asset_registry_sha256"]:
             raise DomainError("VALIDATION_STALE", "The candidate asset registry does not match.")
         self.artifact_bytes(evidence["artifact_id"])
+        location = {"pagination": evidence["pagination"]} if is_table else {}
         revision = self.save_revision(candidate["data"], registry, evidence["artifact_id"],
                                       head["revision"] + 1, mapping, parent_id=head["revision_id"],
-                                      validation_id=evidence["validation_id"], candidate_id=candidate["candidate_id"])
+                                      validation_id=evidence["validation_id"], candidate_id=candidate["candidate_id"],
+                                      profile=TABLE_PROFILE if is_table else PROFILE, **location)
         return {"status": "committed", **revision,
                 "reference": edit_reference("revision", revision["revision_id"])}
 
-    def save_revision(self, data, registry, artifact_id, revision, mapping, **links):
-        payload = {"revision": revision, "artifact_id": artifact_id, "data": data, "profile": PROFILE,
-                   "slot_assignments": mapping,
+    def save_revision(self, data, registry, artifact_id, revision, mapping, *, profile=PROFILE, **links):
+        placement = {} if profile == TABLE_PROFILE else {"slot_assignments": mapping}
+        payload = {"revision": revision, "artifact_id": artifact_id, "data": data, "profile": profile,
+                   **placement,
                    "data_sha256": request_hash(data), "asset_registry_sha256": request_hash(registry), **links}
         revision_id = f"rev-{request_hash(payload)}"
         payload["revision_id"] = revision_id

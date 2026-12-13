@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "version": "0.1.0a4",
+  "version": "0.1.0a5",
   "distribution": "agent-domain-publishing",
   "cli": "adp-publishing",
   "release_status": "alpha",
-  "intent": ["edit selected catalog fields", "swap two card slots independently of source data", "validate exact candidates", "commit and recover local publication revisions", "export checked PDFs"],
+  "intent": ["edit selected catalog fields", "swap two card slots", "insert or edit a catalog row and find page moves", "compare approved card copy and placement choices", "validate exact candidates", "commit and recover local publication revisions", "export checked PDFs"],
   "profiles": [{
     "id": "fixed-card-a4@2",
     "document": "A4, a left card-A and right card-B; source records remain ordered SKU-A and SKU-B",
@@ -19,6 +19,20 @@
     "checks": ["required values", "price format", "asset approval and hash", "text measurement", "all four PDF glyph boundaries in the assigned slot", "PDF image placement and source pixels"],
     "validation_policy": "fixed-card-ink@1",
     "preservation": "Field patches leave placement unchanged. Slot swaps leave all product fields and SKU asset approvals unchanged. Both cards intentionally move after a swap."
+  }, {
+    "id": "catalog-table-a4@1",
+    "document": "A4, four fixed columns for ID, Name, Price and Spec; up to 11 whole rows per page with a repeated header",
+    "geometry_mm": {"page": [210, 297], "column_edges": [15, 43, 109, 139, 195],
+                    "header_top": 28, "first_row_top": 38, "row_height": 20, "rows_per_page": 11},
+    "columns": ["id", "name", "price", "spec"],
+    "mutable_fields": ["name", "price", "spec"],
+    "input": ["ordered catalog table JSON v1, 1 to 100 rows with unique stable IDs"],
+    "output": ["versioned JSON receipts", "checked PDF", "row-to-page map"],
+    "checks": ["row ID uniqueness", "price format", "repeated headers", "row order and complete cells", "PDF glyph boundaries"],
+    "pagination": {"page_count": "positive integer", "row_pages": "object from row ID to one-based page",
+                   "moved_rows": ["row_id", "from_page", "to_page"], "available": "after passing validation and from committed revisions"},
+    "validation_policy": "catalog-table-ink@1",
+    "preservation": "Row edits preserve ID, order and other source fields. Insert adds one row. Pagination may move existing rows. Page numbers are one-based and moves are relative to the published base revision."
   }],
   "preconditions": ["local writable workspace", "Python 3.11+", "Typst CLI 0.15.1", "pinned Noto Sans KR font"],
   "request_forms": {
@@ -29,7 +43,7 @@
     "edit_base_reference_fields": ["base_candidate_id", "base_revision_id"],
     "reference_rule": "Choose at most one inspect reference and exactly one edit base reference.",
     "next_edit_reference": {
-      "shape": {"kind": "revision or candidate", "id": "stable revision or candidate ID", "request_field": "key to use in the next patch or swap-slots request"},
+      "shape": {"kind": "revision or candidate", "id": "stable revision or candidate ID", "request_field": "key to pass to a compatible edit or comparison"},
       "lineage_note": "A committed revision may also contain the candidate_id it came from. Use reference or head_revision_id when editing the committed revision."
     }
   },
@@ -59,17 +73,42 @@
         "value_forms": ["array of registered asset IDs", "object mapping registered asset IDs to their SHA-256"],
         "rule": "Each initial product image must be in that SKU's approval list."
       }
+    },
+    "table_init": {
+      "required": ["operation_id", "profile=catalog-table-a4@1", "data"],
+      "example_instead_of_data": {"example": true},
+      "data": {"schema_version": 1, "rows": {"min": 1, "max": 100,
+        "row": {"id": "unique ASCII string matching [A-Za-z0-9][A-Za-z0-9_-]{0,15}",
+                "name": "nonempty literal string, up to 256 characters",
+                "price": "string of 1 to 12 ASCII digits; leading zeros preserved",
+                "spec": "nonempty literal string, up to 256 characters"}}}
+    },
+    "card_comparison": {
+      "profile": "fixed-card-a4@2",
+      "stability": "experimental",
+      "required": ["operation_id", "one edit-base reference", "sku", "descriptions", "placements", "budget"],
+      "sku": ["SKU-A", "SKU-B"],
+      "descriptions": {"min": 1, "max": 2, "item": {"id": "unique short identifier", "text": "caller-approved literal description up to 4096 characters"}},
+      "placements": {"min": 1, "max": 2, "distinct_values": ["keep", "swap"]},
+      "budget": {"type": "integer", "min": 1, "max": 4, "unit": "render probes"},
+      "order": "Each description in request order, then each placement in request order.",
+      "trial_outcomes": ["unexecuted", "rejected", "passed"],
+      "selection": "A passing probe can stage a candidate. Validate the exact selected candidate and commit separately."
     }
   },
-  "unsupported": ["automatic table reflow", "folio", "arbitrary Typst source", "PDF reverse editing", "INDD or IDML exchange", "PDF/X", "print certification"],
+  "unsupported": ["variable-height or merged table rows", "table images or arbitrary columns", "cross-profile conversion", "folio", "arbitrary Typst source", "PDF reverse editing", "INDD or IDML exchange", "PDF/X", "print certification"],
   "interfaces": {"implemented": ["CLI JSON"], "planned": ["SDK", "MCP"]},
   "commands": {
     "capabilities": {"effect": "none", "output": "this contract"},
-    "init": {"inputs": ["operation_id", "example or data/assets/approved_assets"], "outputs": ["revision_id", "artifact_id", "reference"], "effect": "initialize one workspace"},
-    "inspect": {"inputs": ["optional candidate_id or revision_id"], "outputs": ["profile", "active_profile", "document or candidate", "head_revision_id", "reference", "slot_assignments", "approved_assets"], "effect": "none"},
-    "patch": {"inputs": ["operation_id", "base_revision_id or base_candidate_id", "changes"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments"], "effect": "store immutable candidate; retain assignment"},
-    "swap-slots": {"inputs": ["operation_id", "base_revision_id or base_candidate_id", "slot_ids"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments", "required_action"], "effect": "exchange card-A and card-B in a new candidate; never publish; validate the new candidate"},
-    "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "validation_policy", "candidate_sha256", "slot_assignments", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate and placement under the current policy"},
+    "init": {"inputs": ["operation_id", "optional profile", "example or data", "assets and approved_assets for custom card data only"], "outputs": ["revision_id", "artifact_id", "reference", "pagination for tables"], "effect": "initialize one workspace"},
+    "inspect": {"inputs": ["optional candidate_id or revision_id"], "outputs": ["profile", "active_profile", "document or candidate", "head_revision_id", "reference", "slot_assignments for cards", "pagination for committed tables", "approved_assets"], "effect": "none"},
+    "patch": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "changes"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments"], "effect": "store immutable candidate; retain assignment"},
+    "swap-slots": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "slot_ids"], "outputs": ["candidate_id", "candidate_sha256", "reference", "slot_assignments", "required_action"], "effect": "exchange card-A and card-B in a new candidate; validate the new candidate"},
+    "insert-row": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "row", "optional before_id (otherwise append)"], "outputs": ["candidate_id", "candidate_sha256", "reference", "required_action"], "effect": "stage one new row"},
+    "edit-row": {"profiles": ["catalog-table-a4@1"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "row_id", "changes object with name, price and/or spec"], "outputs": ["candidate_id", "candidate_sha256", "reference", "required_action"], "effect": "stage edits to one named row"},
+    "compare-layouts": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "base_revision_id or base_candidate_id", "sku", "descriptions", "placements", "budget"], "outputs": ["comparison_id", "reference", "trials", "counts", "budget"], "effect": "record bounded probes; leave candidates, validations, artifacts and head unchanged"},
+    "select-layout": {"profiles": ["fixed-card-a4@2"], "inputs": ["operation_id", "comparison_id", "trial_id"], "outputs": ["candidate_id", "candidate_sha256", "comparison_id", "trial_id", "reference", "required_action"], "effect": "stage one passing trial against the original current edit base"},
+    "validate": {"inputs": ["operation_id", "candidate_id"], "outputs": ["validation_id", "validation_policy", "candidate_sha256", "slot_assignments for cards", "pagination for passing tables", "passed", "diagnostics", "artifact_id"], "effect": "store evidence for the exact candidate under the current policy"},
     "commit": {"inputs": ["operation_id", "candidate_id", "validation_id"], "outputs": ["revision_id", "revision", "artifact_id", "reference"], "effect": "atomically advance head and store receipt"},
     "export": {"inputs": ["operation_id", "revision_id"], "outputs": ["artifact_id", "sha256", "path"], "effect": "write committed PDF under workspace exports"},
     "status": {"inputs": ["operation_id"], "outputs": ["receipt"], "effect": "none"}
@@ -95,12 +134,17 @@
     "VALIDATION_STALE": "Review the candidate references or expected_validation_policy when supplied, then use a new operation ID to validate the exact candidate and placement.",
     "UNSUPPORTED_DOCUMENT": "Use the diagnostic path into init data and any missing or unknown field lists.",
     "UNSUPPORTED_PATCH": "Use allowed_skus and allowed_fields to find a supported target. Corrected payloads require a new operation ID.",
-    "OPERATION_UNKNOWN": "No completed receipt was found."
+    "OPERATION_UNKNOWN": "No completed receipt was found.",
+    "DUPLICATE_ROW_ID": "Supply a stable ID that does not exist in the candidate.",
+    "INVALID_ROW_VALUE": "Use the field path and preserve literal approved source values.",
+    "TRIAL_NOT_PASSED": "Select a passed result, or issue a new comparison within the allowed budget.",
+    "COMPARISON_STALE": "Inspect the current revision and rerun the comparison with a new operation ID."
   },
   "resources": {"model_key": false, "network_at_runtime": false, "install_bytes": null, "typical_runtime_ms": null},
   "evidence": {
     "repository_tests": "tests/",
     "public_agent_task": "examples/slot-swap-task.json",
+    "composable_examples": "examples/upgrade-workflows.py",
     "bounded_agent_discovery_trial": {
       "date_kst": "2026-12-10",
       "repository_path": "docs/agent-discovery-2026-12-10.json",

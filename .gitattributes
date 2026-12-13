@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.wif -text
 *.png binary
+*.mvr binary
+*.pdf binary
+*.gdtf binary

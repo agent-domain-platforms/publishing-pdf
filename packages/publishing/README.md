@@ -1,13 +1,13 @@
 # Agent Domain Publishing
 
-An open-source local publishing core that lets external agents compose operations on shared source records, documents, assets, layouts, and editions. Python package version **0.1.0a4** supports the two-card A4 profile `fixed-card-a4@2`. This version corrects glyph overhang in the earlier alpha 3 output, checks all four text-field edges using PDF glyph geometry, and requires the current validation policy for new commits.
+An open-source local publishing core that lets external agents compose operations on source records, documents, assets, layouts, and editions. Python package version **0.1.0a5** supports two profiles. Use `fixed-card-a4@2` for editable two-card layouts and bounded copy/placement comparison. Use `catalog-table-a4@1` to insert or edit rows and track their movement across A4 pages.
 
 ## Platform and supported profile
 
 | Layer | Available in this alpha | Planned extension |
 |---|---|---|
-| Source and document | Two stable record IDs, structured fields, approved PNG bindings, JSON import | Source adapters, richer record/block models |
-| Layout and checks | Two fixed Typst slots with editable assignment, field measurements, PDF glyph bounds, image placement and source pixels | Flowing tables, image folios, additional profile-specific rules |
+| Source and document | Two fixed product IDs with approved PNGs for cards, or 1–100 stable row IDs for a table | Source adapters, richer record/block models |
+| Layout and checks | Two fixed card slots or a fixed four-column table. Checked PDF glyph geometry, image placement for cards and page maps for tables | Variable-height tables, image folios, additional profile-specific rules |
 | State and output | Immutable candidates, candidate-bound validation, revisions, receipts, PDF exports | Additional output formats and explicit conversion-loss reports |
 
 The CLI exposes individual operations. An agent can inspect a candidate, change one field, reuse its candidate reference in another edit, validate it, and decide whether to commit. The public JSON contract is available through `adp-publishing capabilities` and the [repository capability card](src/agent_domain_publishing/capability.json). SDK and MCP adapters are planned access paths for the same core.
@@ -16,13 +16,13 @@ The CLI exposes individual operations. An agent can inspect a candidate, change 
 
 1. Install Python 3.11 or later and [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1). Put Typst on PATH or set `ADP_TYPST` to its executable.
 2. Place the pinned [Noto Sans KR TTF](https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf) in a dedicated directory as `NotoSansKR.ttf` and set `ADP_FONT_DIR` to that directory. The file SHA-256 is `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. The renderer excludes system fonts.
-3. Find the publishing wheel or source archive on the [v0.1.0-alpha.4 release page](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.4). Check the archive filename and SHA-256 against the external `release-manifest.json` and `SHA256SUMS` on that page.
-4. Create a virtual environment and install the verified archive. Use the path where you saved the download.
+3. Find the archive for the required publishing version in the [release index](https://github.com/agent-domain-platforms/agent-domain-platforms/releases). Check its filename and SHA-256 against the release manifest and checksum file. You can also build the two archives from this checkout as described below.
+4. Create a virtual environment and install the verified archive from the location where you saved it.
 
 ```text
 python -m venv .venv
 # Activate .venv for your shell, then:
-python -m pip install ./agent_domain_publishing-0.1.0a4-py3-none-any.whl
+python -m pip install ./agent_domain_publishing-0.1.0a5-py3-none-any.whl
 adp-publishing --version
 adp-publishing capabilities
 adp-publishing --state demo init --example
@@ -31,7 +31,37 @@ adp-publishing --state demo inspect
 
 For example, set the runtime location in PowerShell with `$env:ADP_TYPST = 'C:\tools\typst.exe'` and `$env:ADP_FONT_DIR = 'C:\tools\adp-fonts'`, replaced with paths on your machine. On POSIX shells, export the same environment variables.
 
-To install from the source archive, pass `./agent_domain_publishing-0.1.0a4.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
+To install from the source archive, pass `./agent_domain_publishing-0.1.0a5.tar.gz` to `pip install` instead. From a checkout, run `python -m pip install .` in this package directory. The core runs offline once dependencies are available and needs no browser, model key, service account, or network endpoint.
+
+## Insert a catalog row and verify page movement
+
+From the package's source distribution or its checkout directory, run this example with the installed CLI on PATH. It starts with an 11-row table, inserts a row at the front, edits a second row, checks the new PDF and exports the committed revision.
+
+```sh
+python examples/upgrade-workflows.py table --state-root publishing-demo
+```
+
+Choose the table profile with a JSON `init` request. For your own rows, replace `example: true` with `data` as in the request below.
+
+```json
+{"operation_id":"new-table","profile":"catalog-table-a4@1","data":{"schema_version":1,"rows":[{"id":"AB-01","name":"Sample cup","price":"001200","spec":"250 ml"}]}}
+```
+
+Send `insert-row` with a complete `row` and optional `before_id`, or `edit-row` with the stable `row_id` and a `changes` object with one or more of `name`, `price` and `spec`. Pass the preceding receipt's named edit base with either command. After validation, `pagination.row_pages` maps row IDs to one-based pages. `pagination.moved_rows` compares existing rows with their pages in the candidate's committed base. The checked map is retained in the committed revision.
+
+This profile uses 11 whole, fixed-height rows per page, a repeated header and four fixed columns. It accepts 1–100 rows and preserves literal source values and order, including leading zeros in prices. Validation rejects overlong cells and text the PDF reader cannot match reliably. It cannot import existing PDF or Typst layouts, resize cells, accept images or convert card workspaces.
+
+## Compare approved card alternatives
+
+Run the second example against the installed CLI. It probes two descriptions and two placements with a budget of three rendering attempts. The preferred text overflows in both placements, the fallback passes in the original placement, and the last combination remains unexecuted. The example selects the passing option, validates that exact candidate and exports the committed PDF.
+
+```sh
+python examples/upgrade-workflows.py compare --state-root publishing-demo
+```
+
+`compare-layouts` is experimental and runs on fixed-card workspaces. Supply one typed edit base, a SKU, one or two caller-approved `descriptions` as objects with `id` and `text`, one or both of `keep` and `swap` in `placements`, and an integer `budget` from 1 to 4. Probes run in description order and then placement order. The report distinguishes `passed`, `rejected` and `unexecuted` trials. An unexecuted trial has no fit decision.
+
+To stage an option, send its `trial_id` and `comparison_id` to `select-layout`. The trial must have passed and its edit base must still be current. Probing stores the report and receipt without advancing the head or staging candidates. The selected candidate still needs a fresh `validate` and an explicit `commit`. The experiment neither rewrites copy nor picks a winner.
 
 ## Compose the JSON commands
 
@@ -39,10 +69,10 @@ Use UTF-8 JSON files with `adp-publishing --state demo COMMAND --request request
 
 | Command | Input fields beyond `operation_id` | Result |
 |---|---|---|
-| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, typed edit reference, approved assets and `slot_assignments` |
+| `inspect` | Optional `candidate_id` or `revision_id`. No operation ID needed. | Selected data, current head, typed edit reference, card placements or committed table pagination |
 | `patch` | `base_revision_id` or `base_candidate_id`, plus `changes: [{sku, field, value}]` | New candidate ID, SHA-256 and typed edit reference, with placement retained |
 | `swap-slots` | `base_revision_id` or `base_candidate_id`, plus `slot_ids: ["card-A", "card-B"]` | New candidate ID, SHA-256, typed edit reference and exchanged placement |
-| `validate` | `candidate_id` | Validation ID and policy, candidate SHA-256, placement, pass/fail, diagnostics and the checked artifact reference on pass |
+| `validate` | `candidate_id` | Validation ID and policy, candidate SHA-256, pass/fail, diagnostics, checked pagination for tables and artifact reference on pass |
 | `commit` | `candidate_id`, `validation_id` | Revision ID, revision number, typed edit reference and artifact ID |
 | `export` | `revision_id` | PDF path in `exports/`, artifact ID and SHA-256 |
 | `status` | `operation_id` only | Original operation receipt |
@@ -57,7 +87,7 @@ Use the returned ID in the next request, e.g. `{"operation_id":"check-spec","can
 
 For another edit, use the returned `reference.request_field` as the request key and `reference.id` as its value. A committed revision can still include its originating `candidate_id` for lineage. To edit that revision, use its `base_revision_id` reference. If another branch has already committed, inspect the new head and apply just the intended edits there, then obtain fresh validation before committing.
 
-Within this profile, `card-A` is the left slot and `card-B` the right slot. Each holds one SKU. Use the previous candidate's ID to compose a swap with field edits.
+In the fixed-card profile, `card-A` is the left slot and `card-B` the right slot. Each holds one SKU. Use the previous candidate's ID to compose a swap with field edits.
 
 ```json
 {"operation_id":"exchange-placement","base_candidate_id":"<candidate>","slot_ids":["card-A","card-B"]}
@@ -65,7 +95,7 @@ Within this profile, `card-A` is the left slot and `card-B` the right slot. Each
 
 A swap changes the candidate hash and keeps its product-data hash. It moves the complete cards, including their approved images. The product order in source JSON and each SKU's asset approvals stay the same. An invalid slot pair returns `INVALID_SLOT_PAIR`. A validation from before the swap returns `VALIDATION_STALE` if supplied for the new candidate.
 
-For custom input, call `init` with `operation_id`, `data`, `assets`, and `approved_assets`. Use `data: {"schema_version":1,"products":[... ]}` in SKU-A, SKU-B order. Each object has `sku`, `name`, `price`, `spec`, `description`, and `image`. Price is an ASCII digit string. Image IDs are lowercase PNG basenames. Map image IDs to `{"base64":"...","sha256":"..."}` in `assets`. Map each SKU to a list of approved image IDs in `approved_assets`. Each used image must be RGB PNG, 700×300. The input assets and their approval list become part of the workspace. Approvals are fixed at initialization in this profile.
+For custom card input, call `init` with `operation_id`, `data`, `assets`, and `approved_assets`. Use `data: {"schema_version":1,"products":[... ]}` in SKU-A, SKU-B order. Each object has `sku`, `name`, `price`, `spec`, `description`, and `image`. Price is an ASCII digit string. Image IDs are lowercase PNG basenames. Map image IDs to `{"base64":"...","sha256":"..."}` in `assets`. Map each SKU to a list of approved image IDs in `approved_assets`. Each used image must be RGB PNG, 700×300. The input assets and their approval list become part of the workspace. Approvals are fixed at initialization in this profile.
 
 The capability card enumerates the custom input shape and limits. An `UNSUPPORTED_DOCUMENT` diagnostic provides a JSON Pointer relative to `init.data` and lists missing or unknown keys where relevant. For example, `/products/0` with `missing: ["spec"]` points to the first record. A non-object `data` returns `INVALID_DOCUMENT`. A non-string field such as a numeric `spec` is reported by the field validator using its SKU and field name.
 
@@ -87,8 +117,8 @@ The `fixed-card-ink@1` policy checks conservative glyph bounds against all four 
 python -m pip install build
 python -m build
 # In a fresh virtual environment, install the built wheel:
-python -m pip install dist/agent_domain_publishing-0.1.0a4-py3-none-any.whl
+python -m pip install dist/agent_domain_publishing-0.1.0a5-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
 
-The tests launch CLI processes and independently examine PDF text, slot placement and image pixels. They also check stale evidence, state preservation after rejection, and receipt replay. Plain field edits protect the other card's position. A swap preserves its contents at its new position. This profile supports exactly two fixed slots. Table reflow and folio are planned. Arbitrary Typst input, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. A bounded discovery trial is documented. General agent selection, reuse and adoption rates remain unverified. [Release notes](release-notes.md) · [Trial record](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/fcb75124d7496d7d1638e0e58c2956fd9b5d3f45/docs/agent-discovery-2026-12-10.json) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The tests launch CLI processes and independently check PDF text, row pagination, card placement and image pixels. They also check stale evidence, state preservation on rejection and receipt replay. Arbitrary Typst input, folios, PDF reverse editing, INDD/IDML exchange, PDF/X, physical printing, network filesystems and power-loss behavior are outside the verified scope. General agent selection, reuse and adoption rates remain unverified. [Release notes](release-notes.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

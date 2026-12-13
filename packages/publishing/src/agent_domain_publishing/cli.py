@@ -21,16 +21,30 @@ class JsonParser(argparse.ArgumentParser):
 
 
 def parser():
-    cli = JsonParser(prog="adp-publishing", description="Composable fixed-card publishing operations.")
+    cli = JsonParser(prog="adp-publishing", description="Composable card and catalog-table publishing operations.")
     cli.add_argument("--state", type=Path, help="local document workspace")
     cli.add_argument("--version", action="version", version=json.dumps({"version": __version__}))
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("capabilities", help="print the machine-readable capability contract")
-    for name in ("init", "inspect", "patch", "swap-slots", "validate", "commit", "status", "export"):
-        command = commands.add_parser(name)
+    descriptions = {
+        "init": "initialize a card or catalog-table workspace",
+        "inspect": "read the head, candidate, or historical revision",
+        "patch": "edit product fields in a fixed-card workspace",
+        "swap-slots": "exchange the two complete cards",
+        "insert-row": "stage a new catalog-table row",
+        "edit-row": "stage catalog-table field edits by row ID",
+        "compare-layouts": "probe approved copy and card placements within a budget",
+        "select-layout": "stage one passing comparison trial for validation",
+        "validate": "check an exact candidate and report its evidence",
+        "commit": "advance the head using passing evidence for the exact candidate",
+        "status": "recover the receipt for an operation ID",
+        "export": "write a committed revision's exact PDF bytes",
+    }
+    for name, help_text in descriptions.items():
+        command = commands.add_parser(name, help=help_text, description=help_text)
         command.add_argument("--request", metavar="FILE", help="JSON request file or - for stdin")
         if name == "init":
-            command.add_argument("--example", action="store_true", help="use the included synthetic document")
+            command.add_argument("--example", action="store_true", help="use the included synthetic card document")
     return cli
 
 

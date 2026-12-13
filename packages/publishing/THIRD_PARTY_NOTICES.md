@@ -6,6 +6,8 @@ Release code is Apache-2.0. The field measurement and PDF geometry code are adap
 
 The two sample records and the baseline geometric PNGs originated in the project's fixed-card publishing experiment and were marked CC0-1.0 there. The alternate cup PNG is an experiment-created color variant released under CC0-1.0. The Typst template adapts the original CC0-1.0 synthetic card template. No museum data, photos, third-party sample PDF, upstream binary, or font file is bundled. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
+The catalog-table template, synthetic example rows and workflow script are original project material released under Apache-2.0. The package uses the same external dependencies for both profiles.
+
 ## External dependencies
 
 | Dependency | License | Use |

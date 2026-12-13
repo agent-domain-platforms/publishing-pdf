@@ -1,3 +1,3 @@
-"""Composable local operations for a bounded publishing profile."""
+"""Composable local operations for bounded publishing profiles."""
 
-__version__ = "0.1.0a4"
+__version__ = "0.1.0a5"
