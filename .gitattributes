@@ -4,3 +4,4 @@
 *.mvr binary
 *.pdf binary
 *.gdtf binary
+examples/verified/**/sample/** binary

@@ -105,5 +105,51 @@
       }
     }
   ],
-  "optional_skill": "skills/pdf-product-cards/SKILL.md"
+  "optional_skill": "skills/pdf-product-cards/SKILL.md",
+  "worked_example": {
+    "question": "Where did the last catalog row go?",
+    "before": "One A4 page with 11 rows",
+    "after": "SKU-011 starts page 2 with all four headings repeated",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "publishing",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "publishing",
+      "--out",
+      "trial-publishing"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "publishing",
+      "--verify",
+      "trial-publishing"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "publishing",
+      "--verify",
+      "examples/verified/publishing/sample"
+    ],
+    "guide": "examples/verified/publishing/README.md",
+    "receipt": "examples/verified/publishing/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/publishing/sample/before.pdf",
+      "examples/verified/publishing/sample/after.pdf"
+    ],
+    "sha256": {
+      "examples/verified/publishing/sample/before.pdf": "bf78333b6ae357fe879b333c5c8c95898fe1503d3532d1f5a6b836c3b16f255e",
+      "examples/verified/publishing/sample/after.pdf": "5489db25600d5bc47ce05346e10a41455e8b6142c91ddb9686b9913629b25230",
+      "examples/verified/publishing/sample/workflow-result.json": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
+    }
+  }
 }

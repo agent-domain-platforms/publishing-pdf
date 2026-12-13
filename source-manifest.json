@@ -11,15 +11,26 @@
     "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
     "path": "capabilities.json"
   },
+  "skill": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "skills/pdf-product-cards"
+  },
+  "example": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "examples/verified/publishing",
+    "catalog": "site/catalog.json"
+  },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "0b85dc2a6250bb6d08c72c4679e2f7f7781175d525a7db77f5c68e1f8efcc478"
+    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": ".gitattributes",
-      "sha256": "08cbc089f28b665077122216f0763570b2dcc833ed8cdde1b4d225dbe844dd97"
+      "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -32,10 +43,35 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "15876e95c2b88fbbd63ba52335e7a48e27ccbb27001056cfe8c6fd9f976b19d0"
+      "sha256": "c7a828e4a80dc18a306eb9eed8e54c8eb7829c819c390a9ef83532b5310ab6a4"
     },
     "capabilities.json": {
-      "sha256": "94f82dd848c77cae797c4861fb4f4c8ae903f33355d4d64484dcb9408faac154"
+      "sha256": "787a1842b5156ed76175155fa9467e3424d2b373e7260d798d67758a01661a6b"
+    },
+    "examples/verified/publishing/README.md": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/publishing/README.md",
+      "sha256": "f3be9429ba9e56e6e52e2fc7bc8046441da7cf649d98b184deef7dd56d560330"
+    },
+    "examples/verified/publishing/run.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/publishing/run.py",
+      "sha256": "4d12632704ba0d2743d34d1bb78fe0cfe72cab5593cfc15929960e7b940e617c"
+    },
+    "examples/verified/publishing/sample/after.pdf": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/publishing/sample/after.pdf",
+      "sha256": "5489db25600d5bc47ce05346e10a41455e8b6142c91ddb9686b9913629b25230"
+    },
+    "examples/verified/publishing/sample/before.pdf": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/publishing/sample/before.pdf",
+      "sha256": "bf78333b6ae357fe879b333c5c8c95898fe1503d3532d1f5a6b836c3b16f255e"
+    },
+    "examples/verified/publishing/sample/workflow-result.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/publishing/sample/workflow-result.json",
+      "sha256": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
     },
     "packages/publishing/.gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -203,14 +239,14 @@
       "sha256": "8d4a7451dddf6049052ed8ee29692dd6a56452bd4ebeeb2317eb30c1f73c521c"
     },
     "skills/pdf-product-cards/SKILL.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": "skills/pdf-product-cards/SKILL.md",
-      "sha256": "4d93d97b1828e4a981541accd690d3b9d663777b98d2c7b3ebd80e7292ec211c"
+      "sha256": "053c568cf0842860e23cd5b1b3d92906cbb88c0356e3f57d46881ae04c9fd5e3"
+    },
+    "tools/try_workflow.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "tools/try_workflow.py",
+      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
     }
-  },
-  "skill": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "path": "skills/pdf-product-cards"
   }
 }

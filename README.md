@@ -1,8 +1,36 @@
 # Generate multipage product tables and fixed-layout A4 cards with Typst
 
+## Where did the last catalog row go?
+
+One A4 page with 11 rows. SKU-011 starts page 2 with all four headings repeated. This example uses synthetic inputs.
+
+[before.pdf](examples/verified/publishing/sample/before.pdf) · [after.pdf](examples/verified/publishing/sample/after.pdf) · [Check results](examples/verified/publishing/sample/workflow-result.json) · [How it works](examples/verified/publishing/README.md)
+
 Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.
 
 agent-domain-publishing 0.1.0a5 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/publishing/README.md) · [Agent guide](skills/pdf-product-cards/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py publishing --plan
+python tools/try_workflow.py publishing --verify examples/verified/publishing/sample
+```
+
+### Repeat the workflow
+
+Install Typst 0.15.1 on PATH and set ADP_FONT_DIR as described in the package guide. Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py publishing --out trial-publishing
+python tools/try_workflow.py publishing --verify trial-publishing
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
@@ -58,7 +86,7 @@ python -m pip install . pytest
 python -m pytest -q
 ```
 
-See the [package README](packages/publishing/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information. See the [optional Skill](skills/pdf-product-cards/SKILL.md) for agent guidance.
+See the [package README](packages/publishing/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information.
 
 ## Source and contributions
 
