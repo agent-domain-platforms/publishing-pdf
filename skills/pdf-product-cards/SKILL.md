@@ -19,4 +19,16 @@ Use Python 3.11 or newer (3.12 tested), Typst CLI 0.15.1 and the specified hash-
 
 Inspect the workspace revision and approved inputs. Choose field changes or a complete-card slot swap. Render and validate the exact candidate before committing. Export the committed revision and inspect the PDF for actual text and slot contents. After a lost response, query `status` with the original operation ID in the same workspace. When no receipt exists, replay the exact original payload and ID. Use a new ID for corrected requests or regeneration of a deleted PDF.
 
+## Combine copy, image and position edits
+
+Choose this path when the caller has approved the exact replacement copy and the RGB PNG is on the target SKU's `approved_assets` list. Match that registration before editing. Use the caller's asset ID and keep the fixed slot geometry. Image conversion, resizing and adding other SKU IDs are outside this profile.
+
+1. Stage the approved edits with `patch`, then pass its typed candidate reference to `swap-slots`. Run `validate` on the swapped candidate.
+2. On `DESCRIPTION_OVERFLOW`, read `sku`, `field` and `slot_id`. A commit with the failed validation returns `VALIDATION_FAILED`. If the caller supplied an approved fallback, patch only that field from the failed candidate's reference, so the image and slot edits carry forward.
+3. Obtain a passing validation for the repaired `candidate_sha256` under `fixed-card-ink@1`. Validation leaves the head unchanged. Commit using the matching `candidate_id` and `validation_id`, then export the committed `revision_id`. Match the exported `artifact_id` and `sha256` to the checked PDF and read back the actual text, positions and decoded images.
+
+In the Alpha 9 [slot-swap fixture](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/examples/slot-swap-task.json), the rejected description measured 790.2 pt against 198.425 pt in the right slot and the original PDF bytes were preserved. The approved fallback kept the alternate image and the swap. Both one-page PDFs passed independent checks of 10 text regions and 2 source images each. The final arrangement is SKU-B left, SKU-A right. This concerns the supplied synthetic layout.
+
 Inspect a [checked example and sample files](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing) before installation if you need a concrete result. These files use synthetic inputs.
+
+[Reproduce the checks and review the limits](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/examples/decisions/publishing/README.md).

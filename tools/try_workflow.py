@@ -19,6 +19,7 @@ import venv
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples" / "verified"
 RECEIPT = "workflow-result.json"
+CHECKOUT_DOMAINS = {"weaving", "quilting", "subtitles", "lighting"}
 RELEASES = "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/"
 
 
@@ -47,6 +48,7 @@ def platforms():
 
 def plan(item):
     node = item["domain"] == "garment"
+    local = item["domain"] in CHECKOUT_DOMAINS
     return {
         "domain": item["domain"], "version": item["version"],
         "task": item["intent"], "profile": item["selection_hints"],
@@ -55,6 +57,11 @@ def plan(item):
         "setup": "Temporary npm project" if node else "Temporary virtual environment",
         "dependencies": "Installation can contact package registries. Use --cli for a preinstalled copy.",
         "input": "Bundled synthetic fixtures only",
+        "checkout_available": local,
+        "checkout_argv": ["python", "-I", "-S", "-B", "tools/try_workflow.py", item["domain"],
+                          "--checkout", "--out", "local-" + item["domain"]] if local else None,
+        "checkout_note": ("Uses the trusted local source tree and Python 3.12. No package install or "
+                          "network required for the example. Does not verify a release archive.") if local else None,
         "example": f"examples/verified/{item['domain']}/README.md",
         "writes": "New output directory with local artifacts and a workflow-result.json receipt",
         "uploads": False,
@@ -85,7 +92,14 @@ def install(cmd, directory):
 
 
 @contextmanager
-def provision(item, cli, cache):
+def provision(item, cli, cache, checkout=False):
+    if checkout:
+        require(item["domain"] in CHECKOUT_DOMAINS, "This workflow requires separately installed dependencies")
+        require(cli is None and cache is None, "Choose one package source")
+        script = ROOT / "tools" / "source_cli.py"
+        require(script.is_file(), "The source CLI is missing from this checkout")
+        yield script, "local-checkout"
+        return
     if cli:
         require(cli.is_file(), "--cli must be the path to an installed executable")
         yield cli.absolute(), "existing-cli"
@@ -138,13 +152,49 @@ def checked_files(root, result, item):
 
 def verify(item, out):
     result = json.loads((out / RECEIPT).read_text(encoding="utf-8"))
+    return verify_result(result, item, out)
+
+
+def verify_result(result, item, out):
     hashes = checked_files(out, result, item)
     require(hashes == result.get("sha256"), "Artifact bytes differ from the local receipt")
     return {"domain": item["domain"], "version": item["version"], "verified": True,
             "matched_files": len(hashes), "scope": "Local receipt and file consistency only"}
 
 
-def execute(item, out, cli=None, cache=None):
+def safe_summary(item, out):
+    """Summarize a bundled workflow without forwarding local free text."""
+    receipt = out / RECEIPT
+    require(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size <= 1024 * 1024,
+            "Expected a regular workflow receipt up to 1 MiB")
+    actual = json.loads(receipt.read_text(encoding="utf-8"))
+    sample_dir = EXAMPLES / item["domain"] / "sample"
+    expected = json.loads((sample_dir / RECEIPT).read_text(encoding="utf-8"))
+    require(isinstance(actual, dict) and actual.get("input_kind") == "synthetic"
+            and actual.get("artifacts") == expected["artifacts"]
+            and actual.get("checks") == expected["checks"],
+            "Expected the complete bundled synthetic example")
+    sources = {item["release_assets"][0]["sha256"]: "release archive",
+               "local-checkout": "local source", "existing-cli": "existing CLI"}
+    key = actual.get("package_source")
+    require(isinstance(key, str) and key in sources, "Unrecognized example source")
+    checked = verify_result(actual, item, out)
+    count = len(expected["checks"])
+    matches = checked["matched_files"]
+    match_text = ("One local file matches its recorded hash." if matches == 1
+                  else f"All {matches} local files match their recorded hashes.")
+    return {
+        "domain": item["domain"], "version": item["version"], "input_kind": "synthetic",
+        "reported_source": sources[key], "checks_recorded": count, "files_matched": matches,
+        "summary": (f"{item['domain']} {item['version']} bundled synthetic example ({sources[key]}). "
+                    f"The receipt records {count} passing checks. "
+                    f"{match_text}"),
+        "scope": "A consistent receipt cannot prove who ran the example or confirm independent use.",
+        "sharing": "No upload. Review locally. Public reports are optional and require user permission.",
+    }
+
+
+def execute(item, out, cli=None, cache=None, checkout=False):
     require(not out.exists() and not out.is_symlink(), "Output path already exists. Choose a new directory.")
     require(out.parent.is_dir(), "Create the parent directory first.")
     driver = EXAMPLES / item["domain"] / "run.py"
@@ -152,14 +202,16 @@ def execute(item, out, cli=None, cache=None):
     if item["domain"] == "publishing":
         require(shutil.which("typst") and os.environ.get("ADP_FONT_DIR"),
                 "Publishing requires Typst 0.15.1 and ADP_FONT_DIR. See packages/publishing/README.md")
-    with provision(item, cli, cache) as (binary, origin):
+    with provision(item, cli, cache, checkout) as (binary, origin):
         env = os.environ.copy()
-        env["PATH"] = str(binary.parent) + os.pathsep + env.get("PATH", "")
+        if not checkout:
+            env["PATH"] = str(binary.parent) + os.pathsep + env.get("PATH", "")
         env["PYTHONUTF8"] = "1"
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         env.pop("PYTHONPATH", None)
-        args = [sys.executable, "-B", str(driver), "--package", str(ROOT / item["source"]),
-                "--cli", str(binary), "--out", str(out.absolute())]
+        flags = ["-I", "-S", "-B", "-X", "utf8"] if checkout else ["-B"]
+        args = [sys.executable, *flags, str(driver), "--package", str(ROOT / item["source"]),
+                "--source-cli" if checkout else "--cli", str(binary), "--out", str(out.absolute())]
         process = subprocess.run(args, stdout=subprocess.PIPE, env=env, timeout=420)
         if process.returncode:
             if process.stdout:
@@ -177,6 +229,11 @@ def execute(item, out, cli=None, cache=None):
 
 
 def main():
+    # Piped JSON must have the same encoding as the receipt, including
+    # bilingual cue text on Windows installations with a legacy code page.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     index = platforms()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("domain", choices=sorted(index))
@@ -184,23 +241,32 @@ def main():
     action.add_argument("--plan", action="store_true", help="Print the task, input limits and setup without installing")
     action.add_argument("--out", type=Path, help="Run the example and create this new directory")
     action.add_argument("--verify", type=Path, help="Recheck saved artifacts without installing or rerunning")
+    action.add_argument("--summary", type=Path, help="Check a bundled run and print a short local summary. No upload.")
     source = parser.add_mutually_exclusive_group()
+    source.add_argument("--checkout", action="store_true",
+                        help="Use local source for weaving, quilting (JSON), subtitles or lighting")
     source.add_argument("--archive-dir", type=Path, help="Look for the release archive here instead of downloading it")
     source.add_argument("--cli", type=Path, help="Use an existing executable, or the installed garment .mjs file")
     args = parser.parse_args()
-    if not args.out and (args.cli or args.archive_dir):
-        parser.error("--cli and --archive-dir require --out")
+    if not args.out and (args.cli or args.archive_dir or args.checkout):
+        parser.error("--cli, --checkout and --archive-dir require --out")
+    if args.checkout and args.domain not in CHECKOUT_DOMAINS:
+        parser.error("--checkout supports weaving, quilting (JSON), subtitles and lighting")
     item = index[args.domain]
     try:
         if args.plan:
             result = plan(item)
         elif args.verify:
             result = verify(item, args.verify)
+        elif args.summary:
+            result = safe_summary(item, args.summary)
         else:
-            result = execute(item, args.out, args.cli, args.archive_dir)
+            result = execute(item, args.out, args.cli, args.archive_dir, args.checkout)
         print(dump(result))
     except (OSError, ValueError, ExampleError, subprocess.SubprocessError) as error:
-        print(dump({"ok": False, "domain": args.domain, "error": str(error)}), file=sys.stderr)
+        reason = ("Could not summarize this folder. Inspect the receipt locally with --verify."
+                  if args.summary else str(error))
+        print(dump({"ok": False, "domain": args.domain, "error": reason}), file=sys.stderr)
         return 1
     return 0
 

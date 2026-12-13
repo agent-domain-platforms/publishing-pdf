@@ -133,6 +133,13 @@
       "--verify",
       "trial-publishing"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "publishing",
+      "--summary",
+      "trial-publishing"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -140,6 +147,7 @@
       "--verify",
       "examples/verified/publishing/sample"
     ],
+    "local_source": null,
     "guide": "examples/verified/publishing/README.md",
     "receipt": "examples/verified/publishing/sample/workflow-result.json",
     "artifacts": [

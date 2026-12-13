@@ -1,10 +1,12 @@
 # Generate multipage product tables and fixed-layout A4 cards with Typst
 
+Replace approved text and images in two fixed product cards. The card profile prints SKU-A and SKU-B and requires approved 700 × 300 RGB PNGs.
+
 ## Where did the last catalog row go?
 
 One A4 page with 11 rows. SKU-011 starts page 2 with all four headings repeated. This example uses synthetic inputs.
 
-[before.pdf](examples/verified/publishing/sample/before.pdf) · [after.pdf](examples/verified/publishing/sample/after.pdf) · [Check results](examples/verified/publishing/sample/workflow-result.json) · [How it works](examples/verified/publishing/README.md)
+[before.pdf](examples/verified/publishing/sample/before.pdf) · [after.pdf](examples/verified/publishing/sample/after.pdf) · [How to keep the image and card positions while fixing overflowing copy](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/examples/decisions/publishing) · [Check results](examples/verified/publishing/sample/workflow-result.json) · [How it works](examples/verified/publishing/README.md)
 
 Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.
 
@@ -21,16 +23,17 @@ python tools/try_workflow.py publishing --plan
 python tools/try_workflow.py publishing --verify examples/verified/publishing/sample
 ```
 
-### Repeat the workflow
+### Repeat the workflow with the release archive
 
 Install Typst 0.15.1 on PATH and set ADP_FONT_DIR as described in the package guide. Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
 
 ```sh
 python tools/try_workflow.py publishing --out trial-publishing
 python tools/try_workflow.py publishing --verify trial-publishing
+python tools/try_workflow.py publishing --summary trial-publishing
 ```
 
-If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
