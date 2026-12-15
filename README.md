@@ -14,6 +14,19 @@ agent-domain-publishing 0.1.0a5 is an experimental alpha. This source distributi
 
 [Input limits and commands](packages/publishing/README.md) · [Agent guide](skills/pdf-product-cards/SKILL.md) · [Machine-readable index](capabilities.json)
 
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#your-files) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`/version` is missing or differs from
+`0.1.0a5`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+- [src/agent_domain_publishing/resources/table-example.json](packages/publishing/src/agent_domain_publishing/resources/table-example.json) → catalog-table.request.json. Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.
+
 ## Check the example offline
 
 Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.

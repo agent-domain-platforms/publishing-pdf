@@ -1,0 +1,131 @@
+{
+  "domain": "publishing",
+  "version": "0.1.0a5",
+  "release_tag": "v0.1.0-alpha.9",
+  "task": "Check whether your product rows fit a four-column A4 catalog and see which page each row lands on.",
+  "inputs": [
+    "Create catalog-table.request.json as UTF-8 JSON with operation_id set to preview-1, profile set to catalog-table-a4@1, and data copied from the fixture object.",
+    "Keep data.schema_version at 1 and put 1 to 100 ordered rows in data.rows. Each row has id, name, price and spec strings.",
+    "Use unique ASCII IDs of 1 to 16 characters, starting with a letter or digit and using only letters, digits, hyphens or underscores. Use approved name and spec text and quote 1 to 12 ASCII price digits, including leading zeros.",
+    "Use Typst CLI 0.15.1 and set ADP_FONT_DIR to the pinned Noto Sans KR font directory. Use an unused catalog-preview state directory."
+  ],
+  "steps": [
+    {
+      "argv_template": [
+        "adp-publishing",
+        "--state",
+        "catalog-preview",
+        "init",
+        "--request",
+        "catalog-table.request.json"
+      ]
+    },
+    {
+      "argv_template": [
+        "adp-publishing",
+        "--state",
+        "catalog-preview",
+        "inspect"
+      ]
+    }
+  ],
+  "cwd": "packages/publishing",
+  "requires_installed_cli": true,
+  "version_check": {
+    "argv": [
+      "adp-publishing",
+      "capabilities"
+    ],
+    "json_pointer": "/version",
+    "expected": "0.1.0a5",
+    "stop_on_mismatch": true
+  },
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/6afa5a40560d8206dbf87dff8513748d9eca2c0f/packages/publishing/README.md",
+  "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/README.md",
+  "release_install": {
+    "filename": "agent_domain_publishing-0.1.0a5-py3-none-any.whl",
+    "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_publishing-0.1.0a5-py3-none-any.whl",
+    "sha256": "48f914fb0d67d93d9eedfe63fb5c0ea46a5f606903220bda1ccf2975b7fa332f",
+    "size_bytes": 60166,
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS",
+    "local_argv": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "./agent_domain_publishing-0.1.0a5-py3-none-any.whl"
+    ],
+    "requires_verified_archive": true,
+    "environment": "activated Python virtual environment"
+  },
+  "fixture_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+  "url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#your-files",
+  "json_url": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/first-check.json",
+  "inspect": "After init returns ok=true, inspect pagination.page_count and pagination.row_pages. On ok=false, use error.code and error.path or the row_id and field in error.diagnostics to correct the JSON copy. Retry init with a fresh operation_id.",
+  "writes": "Creates a local catalog-preview workspace. A passing init stores revision 0 and its checked PDF in the workspace database. The input JSON stays unchanged.",
+  "limit": "Use fixed-height text rows in the four fixed columns. Use the two-card profile with approved PNGs for an image-led layout. Use another tool to edit existing PDFs or lay out variable-height rows.",
+  "instructions": "Use local copies. Substitute your paths, values and any returned IDs. Stop on errors. Review each step and its conditions before proceeding.",
+  "table_csv": {
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/csv-to-pdf/",
+    "profile": "catalog-table-a4@1",
+    "header": [
+      "id",
+      "name",
+      "price",
+      "spec"
+    ],
+    "encoding": "UTF-8 with optional BOM",
+    "source": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/csv_to_init.py",
+    "sample": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/sample.csv",
+    "cwd": "central repository root",
+    "argv_template": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "examples/decisions/publishing/table-csv/csv_to_init.py",
+      "--input",
+      "<csv>",
+      "--output",
+      "<new-request.json>"
+    ],
+    "success": "ready_for_init",
+    "refusal": "blocked",
+    "status_pointer": "/status",
+    "requirements": "Python 3.11+ standard library and a directory supporting hard links for the request.",
+    "limits": "Text table only. Requires a new local output path. Rendering and validation are separate."
+  },
+  "fixed_card_input_check": {
+    "profile": "fixed-card-a4@2",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/card-overflow/#inputs",
+    "cwd": "central repository root",
+    "script": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/check_input.py",
+    "argv_template": [
+      "python",
+      "examples/decisions/publishing/check_input.py",
+      "--input-dir",
+      "card-input"
+    ],
+    "requires": "Python environment with the Alpha 9 publishing package and Pillow",
+    "accept": "eligible_for_init",
+    "blocked": "blocked",
+    "writes_request_by_default": false,
+    "limit": "Use literal SKU-A and SKU-B with approved 700 × 300 RGB PNGs. The CLI checks layout."
+  },
+  "sample_inputs": {
+    "relative_to": "packages/publishing",
+    "synthetic": true,
+    "files": [
+      {
+        "source": "src/agent_domain_publishing/resources/table-example.json",
+        "target": "catalog-table.request.json",
+        "mode": "wrap",
+        "required": true,
+        "note": "Create a new UTF-8 JSON object with operation_id set to preview-1 and profile set to catalog-table-a4@1. Put the entire fixture object under data to preserve schema_version 1, row order and the digit strings in price.",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/src/agent_domain_publishing/resources/table-example.json",
+        "sha256": "1d2d9c466dd38f492da4f3a8d535bd8c9c3a12f87acab55b59fc920146c028be"
+      }
+    ]
+  }
+}

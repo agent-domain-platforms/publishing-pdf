@@ -159,5 +159,19 @@
       "examples/verified/publishing/sample/after.pdf": "5489db25600d5bc47ce05346e10a41455e8b6142c91ddb9686b9913629b25230",
       "examples/verified/publishing/sample/workflow-result.json": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#your-files",
+    "version_check": {
+      "argv": [
+        "adp-publishing",
+        "capabilities"
+      ],
+      "json_pointer": "/version",
+      "expected": "0.1.0a5",
+      "stop_on_mismatch": true
+    }
   }
 }

@@ -24,7 +24,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "b698dee9f6337c8c8786e7d7035c6d166980779d45d95307fc6d12b3e3a3ac1f"
+    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
   },
   "files": {
     ".gitattributes": {
@@ -43,10 +43,10 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "e0203751f825b7475d69f0d4e755f24aa0b44185b47f5b26b4a4ff394c7b0459"
+      "sha256": "322f84816409c6263eaf77829fc13275332fea8f06e166c7e7c85e5108175d8e"
     },
     "capabilities.json": {
-      "sha256": "81a7fd0eff09d2abad789f28f4aae97909d8ce8a7474b8c3dbd1e87dcd0ceb52"
+      "sha256": "0aedcb6f937e5fadeff6906fc803c00828d1dcb2952e273dfb4e31672f89754c"
     },
     "examples/verified/publishing/README.md": {
       "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
@@ -72,6 +72,9 @@
       "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/publishing/sample/workflow-result.json",
       "sha256": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
+    },
+    "first-check.json": {
+      "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e"
     },
     "packages/publishing/.gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -248,5 +251,13 @@
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
+  },
+  "first_check": {
+    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_path": "site/tasks/publishing/first-check.json",
+    "inputs_path": "docs/first-checks/inputs/publishing.json",
+    "inputs_sha256": "c6f56143720a492d99e34bf827b07bc16a3478fd92b6fa6cd2718e632c523dd9",
+    "helper": "tools/first_checks.py",
+    "helper_sha256": "d70318d15e7eb1a247021c5f523ed66a9bad2f7fea0c3d4a1c9fade78718e8e1"
   }
 }
