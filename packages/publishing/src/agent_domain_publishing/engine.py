@@ -135,19 +135,19 @@ def check_row(row, path):
     check_row_fields({field: row[field] for field in sorted(ROW_FIELDS)}, path)
 
 
-def check_table(data):
+def check_table(data, path="/data"):
     shape(data, ("schema_version", "rows"))
     if type(data["schema_version"]) is not int or data["schema_version"] != 1:
-        raise DomainError("UNSUPPORTED_DOCUMENT", "Use catalog table schema version 1.", path="/data/schema_version")
+        raise DomainError("UNSUPPORTED_DOCUMENT", "Use catalog table schema version 1.", path=f"{path}/schema_version")
     rows = data["rows"]
     if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_TABLE_ROWS:
-        raise DomainError("TABLE_ROW_LIMIT", f"Supply 1–{MAX_TABLE_ROWS} ordered rows.", path="/data/rows")
+        raise DomainError("TABLE_ROW_LIMIT", f"Supply 1–{MAX_TABLE_ROWS} ordered rows.", path=f"{path}/rows")
     seen = set()
     for index, row in enumerate(rows):
-        path = f"/data/rows/{index}"
-        check_row(row, path)
+        row_path = f"{path}/rows/{index}"
+        check_row(row, row_path)
         if row["id"] in seen:
-            raise DomainError("DUPLICATE_ROW_ID", "Row IDs must be unique.", path=f"{path}/id", row_id=row["id"])
+            raise DomainError("DUPLICATE_ROW_ID", "Row IDs must be unique.", path=f"{row_path}/id", row_id=row["id"])
         seen.add(row["id"])
 
 
@@ -176,6 +176,8 @@ class Engine:
             "swap-slots": self.swap_slots,
             "insert-row": self.insert_row,
             "edit-row": self.edit_row,
+            "move-row": self.move_row,
+            "plan-table-edits": self.plan_table_edits,
             "compare-layouts": lambda request: compare_layouts(self, request),
             "select-layout": lambda request: select_layout(self, request),
             "validate": self.validate,
@@ -412,6 +414,58 @@ class Engine:
             raise DomainError("ROW_UNKNOWN", "The row does not exist.", row_id=row_id)
         row.update(changes)
         return self.save_candidate(data, None, parent, base, profile=TABLE_PROFILE)
+
+    def move_row(self, request):
+        shape(request, ("operation_id", "row_id", "before_id"), ("base_revision_id", "base_candidate_id"))
+        data, parent, base = self.table_edit_base(request)
+        row_id = checked_row_id(request["row_id"], "/row_id")
+        before_id = checked_row_id(request["before_id"], "/before_id")
+        rows = data["rows"]
+        ids = [row["id"] for row in rows]
+        for field, value in (("row_id", row_id), ("before_id", before_id)):
+            if value not in ids:
+                raise DomainError("ROW_UNKNOWN", "The requested row does not exist.",
+                                  path=f"/{field}", row_id=value)
+        if row_id == before_id:
+            raise DomainError("INVALID_MOVE_ANCHOR", "Choose a different row as the anchor.", path="/before_id")
+        source_index, anchor_index = ids.index(row_id), ids.index(before_id)
+        if source_index + 1 == anchor_index:
+            raise DomainError("ROW_ORDER_UNCHANGED", "The row already immediately precedes the anchor.", path="/before_id")
+        row = rows.pop(source_index)
+        if source_index < anchor_index:
+            anchor_index -= 1
+        rows.insert(anchor_index, row)
+        return self.save_candidate(data, None, parent, base, profile=TABLE_PROFILE)
+
+    def plan_table_edits(self, request):
+        shape(request, ("operation_id", "base_revision_id", "before", "after"))
+        current, _, base = self.table_edit_base(request)
+        before, after = request["before"], request["after"]
+        check_table(before, "/before")
+        check_table(after, "/after")
+        if before != current:
+            raise DomainError("TABLE_BASE_MISMATCH", "The previous table must match the current committed data.",
+                              path="/before", base_revision_id=base)
+        before_ids = [row["id"] for row in before["rows"]]
+        after_ids = [row["id"] for row in after["rows"]]
+        old, new = set(before_ids), set(after_ids)
+        if old - new:
+            raise DomainError("ROW_DELETED", "A cell-edit plan cannot remove or replace row IDs.",
+                              path="/after/rows", removed_ids=sorted(old - new), added_ids=sorted(new - old))
+        if new - old:
+            raise DomainError("ROW_ADDED", "A cell-edit plan cannot add row IDs.",
+                              path="/after/rows", added_ids=sorted(new - old))
+        if before_ids != after_ids:
+            raise DomainError("ROW_ORDER_CHANGED", "A cell-edit plan requires rows in the original order.",
+                              path="/after/rows")
+
+        edits = []
+        for original, revised in zip(before["rows"], after["rows"]):
+            changes = {field: revised[field] for field in sorted(ROW_FIELDS) if original[field] != revised[field]}
+            if changes:
+                edits.append({"row_id": original["id"], "changes": changes})
+        return {"profile": TABLE_PROFILE, "base_revision_id": base, "reference": edit_reference("revision", base),
+                "changed_cells": sum(len(edit["changes"]) for edit in edits), "edits": edits}
 
     def save_candidate(self, data, mapping, parent_id, base, *, profile=PROFILE):
         registry = self.store.get("meta", "assets")

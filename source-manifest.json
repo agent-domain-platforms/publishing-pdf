@@ -2,258 +2,258 @@
   "schema_version": "1",
   "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "package": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "packages/publishing"
   },
   "catalog": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "skills/pdf-product-cards"
   },
   "example": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "examples/verified/publishing",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
+    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitignore",
       "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
     },
     "LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "322f84816409c6263eaf77829fc13275332fea8f06e166c7e7c85e5108175d8e"
+      "sha256": "98cfe1a4055eff5b512e72874a303e645143dbbbc6935a8085ed75e28da45d59"
     },
     "capabilities.json": {
-      "sha256": "0aedcb6f937e5fadeff6906fc803c00828d1dcb2952e273dfb4e31672f89754c"
+      "sha256": "5628fa99efbeb2ded66c62adbbc6b7ee571636a16ad368143303676e6432db2b"
     },
     "examples/verified/publishing/README.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/publishing/README.md",
       "sha256": "f3be9429ba9e56e6e52e2fc7bc8046441da7cf649d98b184deef7dd56d560330"
     },
     "examples/verified/publishing/run.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/publishing/run.py",
       "sha256": "4d12632704ba0d2743d34d1bb78fe0cfe72cab5593cfc15929960e7b940e617c"
     },
     "examples/verified/publishing/sample/after.pdf": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/publishing/sample/after.pdf",
       "sha256": "5489db25600d5bc47ce05346e10a41455e8b6142c91ddb9686b9913629b25230"
     },
     "examples/verified/publishing/sample/before.pdf": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/publishing/sample/before.pdf",
       "sha256": "bf78333b6ae357fe879b333c5c8c95898fe1503d3532d1f5a6b836c3b16f255e"
     },
     "examples/verified/publishing/sample/workflow-result.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/publishing/sample/workflow-result.json",
-      "sha256": "4f90390f06b4bb04bb8f84719554a00f54e9741ae1edaa02c4739de5c49d50f8"
+      "sha256": "67d667921e93faa92311036074248f35eddf728306f30eaaf9ac73b3ab5fb8d2"
     },
     "first-check.json": {
-      "sha256": "02882b6bf1433a0e7346ff73575697b666f37879ee070c2fe35947a0fa68963e"
+      "sha256": "7d794141090b822de9479dc71f49d21ec398a92c207f79c6f8e7a9a380755d79"
     },
     "packages/publishing/.gitignore": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/.gitignore",
       "sha256": "7ac69d351653ece9312ada506feb4125f733e3a59df4f70338fa3fe685ee27cd"
     },
     "packages/publishing/LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/LICENSE",
       "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
     },
     "packages/publishing/MANIFEST.in": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/MANIFEST.in",
       "sha256": "03bdda965c6466cf2118a846957ad5245cd318c09885fe3c2da08c4815eb4f1a"
     },
     "packages/publishing/README.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/README.md",
-      "sha256": "e4bc99b2ec0acd71b41a71d216c659657b75608c582d98a8d6a0057c64a33f4f"
+      "sha256": "2c578987e0a35d8bb55e040d09adf30ac0851e4b3830dd60ad730e5be4842ddf"
     },
     "packages/publishing/THIRD_PARTY_NOTICES.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/THIRD_PARTY_NOTICES.md",
       "sha256": "03aca9cbc023f0f0bbdac631c8a9a0f2af4e4fac9f2d7b3b47f28dc8d59057dd"
     },
     "packages/publishing/examples/slot-swap-task.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/examples/slot-swap-task.json",
       "sha256": "bbdaac81bf04e8db56be3ba1710267d7908f10f32d0604d7fbe869c0d97c44f1"
     },
     "packages/publishing/examples/upgrade-workflows.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/examples/upgrade-workflows.py",
       "sha256": "734d9adb632f68389cfa017b4a3dc726fd080be17c63f9ac3e6932375b9a6720"
     },
     "packages/publishing/pyproject.toml": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/pyproject.toml",
-      "sha256": "b4156ddbdc895ecff1577928689017304711bd4ddddd91ddbe1dceb736a091c1"
+      "sha256": "617d87b1811cccd8e7a2a3aac6e080acada76f7f49b7ff9ee8b92b041f954834"
     },
     "packages/publishing/release-notes.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/release-notes.md",
       "sha256": "c61f8453027f4bc9a3270fbf83693c2ead3ca08073883d4b9f040e88ab0a244a"
     },
     "packages/publishing/src/agent_domain_publishing/__init__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/__init__.py",
-      "sha256": "a23e9eba960a0dcb05f417806353f52f34222cb7b8535e4912ffb46ec32f8513"
+      "sha256": "dfae82350c78b991247564c5f9fdd7a5b0186c49605153f844aa9c7dff272762"
     },
     "packages/publishing/src/agent_domain_publishing/__main__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/__main__.py",
       "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
     },
     "packages/publishing/src/agent_domain_publishing/alternatives.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/alternatives.py",
       "sha256": "508bd8c8d9f23c7008a0a5c30ee40948a6960b7ba76ae137e7dfc31a428e99ba"
     },
     "packages/publishing/src/agent_domain_publishing/capability.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/capability.json",
-      "sha256": "67424e14c1e4b87e55220616c4f5ee22b90f0257c99caf8a803878295592c409"
+      "sha256": "038ab35dcd2d75203642e058e6acacf2cc25927ceeeda1a7f71d3346adc4f292"
     },
     "packages/publishing/src/agent_domain_publishing/cli.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/cli.py",
-      "sha256": "ae07bdecbc661b84b480beafa819d759439a4d1fbb36f4ae04fc34047d69b149"
+      "sha256": "dc56d92f3f863155371f3b3419c44749cd185fa1856a932fd60adfa05fab39ef"
     },
     "packages/publishing/src/agent_domain_publishing/engine.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/engine.py",
-      "sha256": "abd0a1c35e022eb75b370b450af36265044fd8699facfd151adbc4ed1082a6a9"
+      "sha256": "2280c14e2490c260e923799547b3702bf2fb26cd278c8055b603c51376388a53"
     },
     "packages/publishing/src/agent_domain_publishing/render.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/render.py",
       "sha256": "bb5dc69a4b7b0d096f9acfa3387f3e32cfcbd2c9a1ff90895bbd5780d1f5149b"
     },
     "packages/publishing/src/agent_domain_publishing/resources/README.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/README.md",
       "sha256": "1d3419636597397bda4865e3e1e08d91036a0aaf27b55044bb108fc12dda6ee7"
     },
     "packages/publishing/src/agent_domain_publishing/resources/asset_contract.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/asset_contract.json",
       "sha256": "27b1c19d575dd88ee7b410396355be64ee56a66100d10d7a894820ebc1544d8a"
     },
     "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a-alt.png": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a-alt.png",
       "sha256": "3b6c510bc992d67d4d3836aed33888f2fbac55908fcc35c67a3aaed071806745"
     },
     "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a.png": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/assets/sku-a.png",
       "sha256": "5a33b145e3dc65eae9cd7276c31a78f639d9ea45f0099369d569772607b39000"
     },
     "packages/publishing/src/agent_domain_publishing/resources/assets/sku-b.png": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/assets/sku-b.png",
       "sha256": "2a7e11511e4ada6b30fc1f21a80b1d640e4dc7c40eda9fa2e8d412f6db11d22a"
     },
     "packages/publishing/src/agent_domain_publishing/resources/card.typ": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/card.typ",
       "sha256": "2b2a877d5f085d5c0344d3dd0ab30eb715ccdaa5ea01198bb0dcecfe7f8f6f22"
     },
     "packages/publishing/src/agent_domain_publishing/resources/catalog-table.typ": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/catalog-table.typ",
       "sha256": "47b5fdccde3c9941a8873bd55ab4578dd1e29bcfda6f0632ec6d14f6bc8162c3"
     },
     "packages/publishing/src/agent_domain_publishing/resources/example.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/example.json",
       "sha256": "271c04d449912d9b656ed04df89baf7464bb8e582afd6461be328aae09a00864"
     },
     "packages/publishing/src/agent_domain_publishing/resources/layout_contract.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/layout_contract.json",
       "sha256": "eb14b492ba8b0760f865a393e842c765cdf6c8c60e26994fda3642fd088cb4d6"
     },
     "packages/publishing/src/agent_domain_publishing/resources/table-example.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/resources/table-example.json",
       "sha256": "1d2d9c466dd38f492da4f3a8d535bd8c9c3a12f87acab55b59fc920146c028be"
     },
     "packages/publishing/src/agent_domain_publishing/store.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/store.py",
       "sha256": "a45c622008d19ec5c8d86d9c083d61fd3ba23bc80dd7fcf00483576ab5fc860f"
     },
     "packages/publishing/src/agent_domain_publishing/table_render.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/src/agent_domain_publishing/table_render.py",
       "sha256": "74ff152d7dd139e20ab36608f8efdfc6ec067799834e1392ad891e09bc6f772f"
     },
     "packages/publishing/tests/__init__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/tests/__init__.py",
       "sha256": "9dd704f08e2dd2694d17d24d8e0c69062eb30ccc8a171619deede90756a46e4a"
     },
     "packages/publishing/tests/pdf_oracle.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/tests/pdf_oracle.py",
       "sha256": "b48d51f90c5ba31cc5734309d93c8aec47edd870eefa40464437dddd9bab675f"
     },
     "packages/publishing/tests/test_public_workflows.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/tests/test_public_workflows.py",
       "sha256": "13fd5103a5a8ef4162f67a82e95eed4246293cc30a969accf4c7d07085fb3327"
     },
     "packages/publishing/tests/test_table_and_comparison.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/tests/test_table_and_comparison.py",
-      "sha256": "059428aa928af3e948d58adcd928521dc0fb051b057ca1730bd7fef31833c4c5"
+      "sha256": "348d5d3a499fcbca87037dd4c19cf69c02e2c0fa325524ca3b2a23188f3f9c47"
     },
     "packages/publishing/tests/test_validation_policy.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/publishing/tests/test_validation_policy.py",
       "sha256": "8d4a7451dddf6049052ed8ee29692dd6a56452bd4ebeeb2317eb30c1f73c521c"
     },
     "skills/pdf-product-cards/SKILL.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "skills/pdf-product-cards/SKILL.md",
-      "sha256": "e5e44339a567a5b1fde5613281f6048b0864477d25ef5ae46477189d3dcbae34"
+      "sha256": "e2fe4b626d341d970daf8ae07ecdb73578b185df3d57b8a6e9a42fe304404935"
     },
     "tools/try_workflow.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   },
   "first_check": {
-    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "base_path": "site/tasks/publishing/first-check.json",
     "inputs_path": "docs/first-checks/inputs/publishing.json",
     "inputs_sha256": "c6f56143720a492d99e34bf827b07bc16a3478fd92b6fa6cd2718e632c523dd9",
