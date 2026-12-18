@@ -1,10 +1,10 @@
 # Agent Domain Publishing
 
-The target GitHub prerelease is `v0.1.0-alpha.10` for Python package `agent-domain-publishing` version `0.1.0a6`. Use these links after publication. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+An open-source local publishing core that lets external agents compose operations on source records, documents, assets, layouts, and editions. Use `fixed-card-a4@2` for editable two-card layouts and bounded copy/placement comparison. Use `catalog-table-a4@1` to insert, edit, or reorder rows and track their movement across A4 pages.
 
-Verify the wheel before [installing locally](#install-locally). The version check in the same virtual environment must report `{"version": "0.1.0a6"}` before you run a workflow.
+## Alpha 10 GitHub prerelease
 
-An open-source local publishing core that lets external agents compose operations on source records, documents, assets, layouts, and editions. Use `fixed-card-a4@2` for editable two-card layouts and bounded copy/placement comparison. Use `catalog-table-a4@1` to insert or edit rows and track their movement across A4 pages.
+GitHub tag `v0.1.0-alpha.10` provides Python package `agent-domain-publishing` version `0.1.0a6`. [GitHub prerelease](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
 
 ## Platform and supported profile
 
@@ -20,7 +20,7 @@ The CLI exposes individual operations. An agent can inspect a candidate, change 
 
 1. Install Python 3.11 or later and [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1). Put Typst on PATH or set `ADP_TYPST` to its executable.
 2. Place the pinned [Noto Sans KR TTF](https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf) in a dedicated directory as `NotoSansKR.ttf` and set `ADP_FONT_DIR` to that directory. The file SHA-256 is `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. The renderer excludes system fonts.
-3. After the target release is published, use the pinned assets above. Match the archive filename and package version to the manifest, and compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs. You can also build the two archives from this checkout as described below.
+3. Download the wheel or source distribution from the Alpha 10 links above. Match the archive filename and package version to the release manifest and compare the archive's SHA-256 with both the manifest and `SHA256SUMS`. Stop before installing if any value differs.
 4. Create a virtual environment and install the verified archive from the location where you saved it.
 
 ```text
@@ -44,7 +44,7 @@ To install from the source archive, pass `./agent_domain_publishing-0.1.0a6.tar.
 
 ## Insert a catalog row and verify page movement
 
-From the package's source distribution or its checkout directory, run this example with the installed CLI on PATH. It starts with an 11-row table, inserts a row at the front, edits a second row, checks the new PDF and exports the committed revision.
+Use the installed Alpha 10 CLI on PATH. Run the script from the extracted source distribution or the `packages/publishing` directory in the tagged source tree. It starts with an 11-row table, inserts a row at the front, edits a second row, checks the new PDF and exports the committed revision.
 
 ```sh
 python examples/upgrade-workflows.py table --state-root publishing-demo
@@ -62,7 +62,7 @@ This profile uses 11 whole, fixed-height rows per page, a repeated header and fo
 
 ## Move a catalog row and verify both pages
 
-Try `move-row` with an installation from this source checkout. On a `catalog-table-a4@1` workspace, supply the existing `row_id` to move and the existing `before_id` anchor. Use a committed `base_revision_id` or a `base_candidate_id` based on the current head.
+With the Alpha 10 CLI, use `move-row` on a `catalog-table-a4@1` workspace. Supply the existing `row_id` to move and the existing `before_id` anchor. Use a committed `base_revision_id` or a `base_candidate_id` based on the current head.
 
 ```json
 {"operation_id":"move-first","base_revision_id":"<head_revision_id>","row_id":"SKU-012","before_id":"SKU-001"}
@@ -78,7 +78,7 @@ A missing row or anchor reports `ROW_UNKNOWN` with its input path. A self-anchor
 
 ## Plan edits from two CSV snapshots
 
-The `plan-table-edits` command is available in this source checkout. Install the checkout to try it. Convert the previous and revised CSV with the [four-column CSV example](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/examples/decisions/publishing/table-csv/README.md). Initialize the workspace from the previous table if it is new. Put the two converted `data` objects in `plan.json` and use the current `head_revision_id` from `inspect` as the base.
+The Alpha 10 CLI accepts table snapshots as JSON for `plan-table-edits`. Run the [tagged CSV converter](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/examples/decisions/publishing/table-csv/csv_to_init.py) with `--input` and a fresh `--output` for each four-column CSV. Initialize a new workspace with the previous init request. Put the two converted `data` objects in `plan.json` and use the current `head_revision_id` from `inspect` as the base.
 
 ```json
 {
@@ -101,7 +101,7 @@ Duplicate IDs, added or removed IDs, and reordered IDs produce distinct error co
 
 ## Compare approved card alternatives
 
-Run the second example against the installed CLI. It probes two descriptions and two placements with a budget of three rendering attempts. The preferred text overflows in both placements, the fallback passes in the original placement, and the last combination remains unexecuted. The example selects the passing option, validates that exact candidate and exports the committed PDF.
+From the same source distribution or tagged package directory, run the second example with the installed Alpha 10 CLI on PATH. It probes two descriptions and two placements with a budget of three rendering attempts. The preferred text overflows in both placements, the fallback passes in the original placement, and the last combination remains unexecuted. The example selects the passing option, validates that exact candidate and exports the committed PDF.
 
 ```sh
 python examples/upgrade-workflows.py compare --state-root publishing-demo

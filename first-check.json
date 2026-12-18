@@ -40,7 +40,7 @@
     "expected": "0.1.0a6",
     "stop_on_mismatch": true
   },
-  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
+  "setup_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md",
   "release_readme_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.10/packages/publishing/README.md",
   "release_install": {
     "filename": "agent_domain_publishing-0.1.0a6-py3-none-any.whl",

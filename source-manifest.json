@@ -24,7 +24,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
+    "sha256": "ab0376f0b6fd201f2b2c97d13c8b1ea4f6aa0b6a6148ec505e0f6918ae59e13a"
   },
   "files": {
     ".gitattributes": {
@@ -43,10 +43,10 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "98cfe1a4055eff5b512e72874a303e645143dbbbc6935a8085ed75e28da45d59"
+      "sha256": "140c2bd7ddf9d5afbee0a85828f1cb0989626f5652b424a6b2f1e2c77e9e933c"
     },
     "capabilities.json": {
-      "sha256": "5628fa99efbeb2ded66c62adbbc6b7ee571636a16ad368143303676e6432db2b"
+      "sha256": "e4bb4404dc57804c475acdc02fcf1dbc6aa9f0d9b7f0e94a7770f87890253192"
     },
     "examples/verified/publishing/README.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -74,7 +74,7 @@
       "sha256": "67d667921e93faa92311036074248f35eddf728306f30eaaf9ac73b3ab5fb8d2"
     },
     "first-check.json": {
-      "sha256": "7d794141090b822de9479dc71f49d21ec398a92c207f79c6f8e7a9a380755d79"
+      "sha256": "8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652"
     },
     "packages/publishing/.gitignore": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -92,9 +92,9 @@
       "sha256": "03bdda965c6466cf2118a846957ad5245cd318c09885fe3c2da08c4815eb4f1a"
     },
     "packages/publishing/README.md": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "19b845fbe2f8b7c17875456193a65ed743322352",
       "source_path": "packages/publishing/README.md",
-      "sha256": "2c578987e0a35d8bb55e040d09adf30ac0851e4b3830dd60ad730e5be4842ddf"
+      "sha256": "5b9f14fa8c1eced1c8bc72c45b37872f4fd74451041479ef301ae424e49b833e"
     },
     "packages/publishing/THIRD_PARTY_NOTICES.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -258,6 +258,6 @@
     "inputs_path": "docs/first-checks/inputs/publishing.json",
     "inputs_sha256": "c6f56143720a492d99e34bf827b07bc16a3478fd92b6fa6cd2718e632c523dd9",
     "helper": "tools/first_checks.py",
-    "helper_sha256": "d70318d15e7eb1a247021c5f523ed66a9bad2f7fea0c3d4a1c9fade78718e8e1"
+    "helper_sha256": "e52830b15e0585388f48cd398607f7c9cbe39b1f8298abc29d2573944f44bb3d"
   }
 }

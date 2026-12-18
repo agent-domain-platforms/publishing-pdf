@@ -162,7 +162,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "7d794141090b822de9479dc71f49d21ec398a92c207f79c6f8e7a9a380755d79",
+    "sha256": "8073920a1a164944f0b6efb4236454ae0d57e9b172548c09e21ce8601d97b652",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/publishing/#your-files",
     "version_check": {
       "argv": [
