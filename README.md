@@ -6,7 +6,7 @@ Replace approved text and images in two fixed product cards. The card profile pr
 
 One A4 page with 11 rows. SKU-011 starts page 2 with all four headings repeated. This example uses synthetic inputs.
 
-[before.pdf](examples/verified/publishing/sample/before.pdf) · [after.pdf](examples/verified/publishing/sample/after.pdf) · [How to keep the image and card positions while fixing overflowing copy](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/examples/decisions/publishing) · [Check results](examples/verified/publishing/sample/workflow-result.json) · [How it works](examples/verified/publishing/README.md)
+[before.pdf](examples/verified/publishing/sample/before.pdf) · [after.pdf](examples/verified/publishing/sample/after.pdf) · [How to keep the image and card positions while fixing overflowing copy](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.7/examples/decisions/publishing) · [Check results](examples/verified/publishing/sample/workflow-result.json) · [How it works](examples/verified/publishing/README.md)
 
 Reflow a four-column A4 product table while tracking row IDs and page changes. Compare approved copy and layout alternatives within a render budget.
 

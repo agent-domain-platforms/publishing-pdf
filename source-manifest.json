@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.6",
-    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+    "tag": "skills-v0.1.7",
+    "commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
     "path": "skills/pdf-product-cards"
   },
   "example": {
-    "tag": "skills-v0.1.6",
-    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+    "tag": "skills-v0.1.7",
+    "commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
     "path": "examples/verified/publishing",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "ea7b17c242c2e42e977db98beadefb37eacf4530d0388eb5affb2992509b37fc"
+    "sha256": "9b726f30cffdf5a11ef60dda8e84db2d053799c025071b7ce53a8c5544157a3c"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -43,33 +43,33 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "4c63fc8b887a5bbf692632184da9d7a4c52b24705978d58d13c5a6b51d200197"
+      "sha256": "214d3452d8a0893db84fa0ad11aeee9f76c487c679f2f991a7b53b5ce5564d4a"
     },
     "capabilities.json": {
       "sha256": "e4bb4404dc57804c475acdc02fcf1dbc6aa9f0d9b7f0e94a7770f87890253192"
     },
     "examples/verified/publishing/README.md": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/publishing/README.md",
       "sha256": "f3be9429ba9e56e6e52e2fc7bc8046441da7cf649d98b184deef7dd56d560330"
     },
     "examples/verified/publishing/run.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/publishing/run.py",
       "sha256": "4d12632704ba0d2743d34d1bb78fe0cfe72cab5593cfc15929960e7b940e617c"
     },
     "examples/verified/publishing/sample/after.pdf": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/publishing/sample/after.pdf",
       "sha256": "5489db25600d5bc47ce05346e10a41455e8b6142c91ddb9686b9913629b25230"
     },
     "examples/verified/publishing/sample/before.pdf": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/publishing/sample/before.pdf",
       "sha256": "bf78333b6ae357fe879b333c5c8c95898fe1503d3532d1f5a6b836c3b16f255e"
     },
     "examples/verified/publishing/sample/workflow-result.json": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/publishing/sample/workflow-result.json",
       "sha256": "67d667921e93faa92311036074248f35eddf728306f30eaaf9ac73b3ab5fb8d2"
     },
@@ -242,12 +242,12 @@
       "sha256": "8d4a7451dddf6049052ed8ee29692dd6a56452bd4ebeeb2317eb30c1f73c521c"
     },
     "skills/pdf-product-cards/SKILL.md": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "skills/pdf-product-cards/SKILL.md",
-      "sha256": "a3b6b9a70445b49b51951d1b47347a49668cc12a881d2e3ffe37797408587619"
+      "sha256": "4c4b231156a3564ad1c4b43cf320b1131865b789739faa150a68cf6a9789952f"
     },
     "tools/try_workflow.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }

@@ -1,12 +1,12 @@
 ---
 name: pdf-product-cards
-description: Edit and export a two-card A4 catalog PDF, compare fixed-layout alternatives, or convert four-column CSV snapshots for product table edits, row reordering and page reflow.
+description: Build two fixed A4 product cards from product JSON and images, plan four-column table edits from CSV snapshots, or move a saved row and check page reflow.
 license: Apache-2.0
 ---
 
 # Edit fixed A4 product cards or catalog tables
 
-For a four-column A4 catalog, convert each CSV to table JSON with the supplied converter. Pass the two snapshots with identical row IDs in the same order to `plan-table-edits`. To reorder a table, use `move-row` to place an existing row before another. Validate the exact candidate before committing, then check the exported PDF.
+For a four-column A4 catalog, convert two CSV snapshots to table JSON. Use `plan-table-edits` with the matching prior revision and identical row IDs in the same order. To reorder a saved table, use experimental `move-row` with the row ID and the ID it should precede. Validate the exact candidate before committing, then check the exported PDF.
 
 For 0.1.0a6, also consider these workflows.
 
@@ -15,7 +15,7 @@ For 0.1.0a6, also consider these workflows.
 
 Check the reviewed README for the workflow-specific input format. The instructions below cover the original profile.
 
-Match the profile against version-1 product JSON with SKU-A followed by SKU-B, two fixed slots and approved 700 × 300 RGB PNGs. Choose another workflow for an existing PDF or InDesign source, more cards, page reflow or print certification. Read the [tagged capability](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json) and [reviewed README and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md) before choosing this platform. Preserve the user's tool choice.
+For the fixed-card layout, require version-1 product JSON with SKU-A followed by SKU-B, two fixed slots and approved 700 × 300 RGB PNGs. Choose another workflow for an existing PDF or InDesign source, more cards, automatic card reflow or print certification. Read the [tagged capability](https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/publishing/src/agent_domain_publishing/capability.json) and [reviewed README and examples](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/19b845fbe2f8b7c17875456193a65ed743322352/packages/publishing/README.md) before choosing this platform. Preserve the user's tool choice.
 
 Use Python 3.11 or newer (3.12 tested), Typst CLI 0.15.1 and the specified hash-pinned Noto Sans KR font in `ADP_FONT_DIR`. If this platform fits and installation is needed and authorized, download the [release archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_publishing-0.1.0a6-py3-none-any.whl). Verify its SHA-256 against the [release checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and the expected digest `e3510e7b6855a6f654daa840198f0db3f0b84edc6b650d73f5f73506079a0246`. Install the verified local file with `python -m pip install <local-wheel>` in a dedicated virtual environment. Read `adp-publishing capabilities` as the capability object.
 
@@ -31,6 +31,6 @@ Choose this path when the caller has approved the exact replacement copy and the
 
 In the Alpha 9 [slot-swap fixture](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.9/packages/publishing/examples/slot-swap-task.json), the rejected description measured 790.2 pt against 198.425 pt in the right slot and the original PDF bytes were preserved. The approved fallback kept the alternate image and the swap. Both one-page PDFs passed independent checks of 10 text regions and 2 source images each. The final arrangement is SKU-B left, SKU-A right. This concerns the supplied synthetic layout.
 
-Inspect a [checked example and sample files](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing) before installation if you need a concrete result. These files use synthetic inputs.
+For the separate table workflow, inspect the [row insertion example](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/44f8734b1ed72deddbf56b0de1e145ed1e56827e/examples/verified/publishing) before installation if you need a concrete result. These files use synthetic inputs.
 
 [Reproduce the checks and review the limits](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/skills-v0.1.4/examples/decisions/publishing/README.md).
